@@ -1,6 +1,6 @@
 ---
 name: montagem
-description: "Entrada direta, para quando pedem pelo nome a montagem, a anatomia ou o blueprint de componentes, ou invocam esta skill. Investiga e desenha em HTML como componentes se montam: primitivos, features, consumidores, árvore, children, slots, types, props e propostas. É a forma do 'como isso se monta'."
+description: "Só quando pedem pelo nome a montagem, a anatomia ou o blueprint de componentes em HTML, ou invocam esta skill. Desenha como componentes se montam: primitivos, features, consumidores, árvore, slots, props. Perguntas sobre props ou types sem pedir esse HTML se respondem no chat."
 ---
 
 # Montagem

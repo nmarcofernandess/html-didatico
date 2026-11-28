@@ -1,5 +1,20 @@
 # Changelog
 
+## 4.6.0 — 28/11/2026
+
+O plugin entra só quando o HTML é pedido, e a decisão tem tamanho. Origem: Marco passou a pedir aos chats que eliminassem qualquer coisa parecida com HTML didático, e mandou como exemplo uma "Revisão de registros · decisões de interface" (945 KB, 8 abas, 49 figuras, 2.500 palavras de prosa, tabela de strings, nomes de componente no texto).
+
+O diagnóstico, com evidência:
+
+- **Disparava em qualquer conversa.** As descrições das skills listavam como gatilho frases comuns ("me mostra", "me explica", "o que isso quer dizer", "organiza isso pra mim", "decide comigo", "como funciona", revisão de spec, rodar testes) e o roteamento mandava "me mostra" virar Cartão "mesmo sem a palavra HTML". Com um agente que invoca toda skill que casa com o pedido, uma pergunta qualquer virava documento.
+- **O que está instalado é a 4.0.1.** O exemplo não tem `d-origin` nem `d-answer`, obrigatórios desde a 4.1 e a 4.2. Rodado no check da 4.0.1, passa com zero falhas; no check da 4.5.0, reprova em quatro pontos. As correções de 4.1 a 4.5 ficaram em PRs empilhados e não chegaram a quem usa, e o ouro de decisão que Marco tinha reprovado continuava sendo o molde.
+- **Nem o check da 4.5.0 media tamanho.** Corrigidas as quatro falhas, a mesma página ainda sairia com 9 e 10 figuras numa aba e 222 palavras de prosa por decisão.
+
+- **Gatilho:** as sete descrições passam a exigir o pedido de HTML ou o nome da forma; cada uma diz o que fica no chat. `explicar` só entra invocada pelo nome. Roteamento e READMEs acompanham. Sem `disable-model-invocation`: as skills continuam visíveis.
+- **Decisão, `## O tamanho`:** até quatro figuras (hoje e uma por opção), até 120 palavras de prosa fora das figuras e da resposta, nenhum nome de código no texto, fila longa vira abas curtas. Print de produto entra inteiro e legível.
+- **Check:** reprova decisão com mais de quatro figuras, com mais de 120 palavras de prosa e com dois ou mais `<code>` no texto. Os seis exemplos-ouro passam sem falha; o exemplo de Marco reprova em sete pontos.
+- Limites: o ganho só aparece depois do merge e da atualização da instalação local. O volume de regras (cerca de 32 mil palavras) não foi cortado nesta versão.
+
 ## 4.5.0 — 27/11/2026
 
 Os exemplos-ouro sobem ao nível das referências aprovadas. Origem: Marco reprovou o ouro "Números no DietFlow" ao lado da aula de Exames e das outras referências; as versões anteriores mudaram regras e check, mas os ouros, que são o que os agentes copiam, continuavam os antigos. O que as referências têm e o ouro não tinha: um desenho próprio para cada conceito, a resposta em uma linha, a figura em largura total, a regra que fica, hierarquia editorial, quatro cores de papel constantes e a decisão contada em três telas inteiras.

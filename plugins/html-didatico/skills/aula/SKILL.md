@@ -1,6 +1,6 @@
 ---
 name: aula
-description: "Entrada direta, para quando pedem pelo nome uma aula, uma explicação em HTML, um manual, um passo a passo, um quickstart ou um mural, ou invocam esta skill. Ensina um assunto inteiro em HTML portátil, em quadros, com Na tela, Dúvidas, Leis e Roadmap quando o pedido pede. É a forma do 'me ensina'; o pedido que não nomeia a forma entra por html-didatico, e quem só quer entender em texto usa explicar."
+description: "Só quando pedem pelo nome uma aula, um manual, um passo a passo, um quickstart ou um mural em HTML, ou invocam esta skill. Ensina um assunto inteiro em HTML portátil, em quadros. 'Como funciona' ou 'me ensina' sem pedir HTML se responde no chat."
 ---
 
 # Aula

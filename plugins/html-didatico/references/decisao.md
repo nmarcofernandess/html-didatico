@@ -24,6 +24,15 @@ Este arquivo é dono da gramática. A tab Dúvidas da [Aula](playbooks/aula.md#d
 - **Quando a recomendação é manter o que existe,** o estado atual vem primeiro e diz isso; a outra opção mostra o que quem decide estaria recusando.
 - **A decisão é de quem pede.** Nada é aplicado antes da resposta.
 
+## O tamanho
+
+Quem decide olha, não lê. Cada decisão cabe nisto, e o [check](../scripts/check.mjs) reprova o que passa:
+
+- **Até quatro figuras:** o estado de hoje e uma por opção, no mesmo caso. Variação de estado (carregando, desabilitado, tooltip) é legenda da figura da opção, não figura nova.
+- **Até 120 palavras de prosa** fora das figuras e da resposta: a pergunta, o caso em duas frases, uma frase por opção. Achado de revisão (strings, gold plating, o que a candidata fez) não é decisão: vai para a resposta do chat ou para a lei.
+- **Nenhum nome de código no texto.** Quem decide lê o produto: "o mesmo botão do cabeçalho", nunca `Button isIconOnly`. Componente pelo nome do código é assunto de Montagem.
+- **Uma pergunta por aba.** Muitas decisões não viram muitas abas longas; viram abas curtas. Se a fila passa de cinco, as que não mudam o sistema saem para a resposta do chat.
+
 ## Levantar e apurar
 
 1. **Levante as decisões.** Leia a fonte: a spec, o canvas, os cartões, a conversa. Cartão que junta várias perguntas vira várias decisões.
@@ -64,10 +73,10 @@ node scripts/montar.mjs --novo decidir <destino.html>
 - **Dentro da aba,** a pergunta como título da primeira `d-part` e três partes: "O que acontece"; "Comparando", com uma `w-fig` por opção, cada uma com o `state`, a recomendada com a caneta: em `<d-cols n="3">` quando a peça é pequena, uma por linha em `<d-part desk>` quando é a tela inteira; "Sua resposta", com um `<d-answer>`: um `li` por opção, com `code` ("2A"), `label` ("A · Sem teto") e `rec` na recomendada. O componente monta a tabela, o chip "Recomendada", "Responda no chat", o comentário e o botão que copia o bloco com a pergunta.
 - **Depois das abas,** um `<d-answers>` junta as respostas marcadas num texto só, com a prévia exata do que vai ser copiado.
 - **A aba Leis** fecha a barra quando algo já foi decidido: uma tabela **Data | Lei | Origem**, como na [Aula](playbooks/aula.md#leis).
-- **Quando a decisão é sobre a tela,** o produto em uso entra como print, ao lado da proposta.
+- **Quando a decisão é sobre a tela,** o produto em uso entra como print inteiro e legível, uma tela por linha, ao lado da proposta no mesmo caso. Miniatura que não se lê não é figura.
 - Os componentes são os do [kit](kit/componentes.md) e o desenho segue [Design](visual/design.md); o arquivo cumpre o [contrato HTML](html-portatil.md).
 
-Quando o [check](../scripts/check.mjs) roda, ele reprova página fora do kit, código de nota, opção sem nome, decisão sem recomendada (fora do estudo), estudo sem fonte, decisão sem "Responda no chat" ou sem `<d-answer>`, e botão de copiar escrito à mão; e avisa tela sem `state`.
+Quando o [check](../scripts/check.mjs) roda, ele reprova página fora do kit, código de nota, opção sem nome, decisão sem recomendada (fora do estudo), estudo sem fonte, decisão sem "Responda no chat" ou sem `<d-answer>`, botão de copiar escrito à mão e decisão fora do [tamanho](#o-tamanho); e avisa tela sem `state`.
 
 ## O ciclo
 

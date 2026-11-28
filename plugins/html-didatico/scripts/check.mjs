@@ -392,6 +392,23 @@ if (semResposta.length) falhas.push(`dúvida sem recomendada ou sem "Responda no
 // e nenhuma cópia é escrita à mão fora do kit, porque só o kit monta o bloco com a pergunta junto.
 const semBloco = duvidas.filter(d => !/class="d-answer\b/.test(d)).map(d => d.match(/id="(duvida-\d+)"/)[1])
 if (semBloco.length) falhas.push(`dúvida sem <d-answer> (${semBloco.join(', ')}): a resposta copiável leva a pergunta, o rótulo, o código e o comentário`)
+// Volume da decisão (references/decisao.md#o-tamanho): quem decide olha o caso, e o caso cabe em uma tela por saída.
+// Mais figuras que "hoje + uma por opção", prosa que vira relatório ou nome de código no texto fazem a decisão ser lida, não vista.
+const volume = duvidas.map(d => {
+  const id = d.match(/id="(duvida-\d+)"/)[1]
+  const so = d.split(/<[^>]+\bdata-label="(?:Leis|Decretos|Roadmap)"/i)[0]
+  const figs = (so.match(/<figure\b/g) || []).length
+  const fora = so.replace(/<figure\b[\s\S]*?<\/figure>/g, ' ').replace(/<table\b[\s\S]*?<\/table>/g, ' ').replace(/<div class="d-answer\b[\s\S]*$/, ' ')
+  const codigo = (fora.match(/<code\b/g) || []).length
+  const prosa = fora.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length
+  return { id, figs, codigo, prosa }
+})
+const muitasFig = volume.filter(v => v.figs > 4)
+if (muitasFig.length) falhas.push(`decisão com figuras demais (${lista(muitasFig, v => `${v.id}: ${v.figs}`)}): até quatro, o estado de hoje e uma por opção, no mesmo caso; variação de estado vira legenda ou some`)
+const muitaProsa = volume.filter(v => v.prosa > 120)
+if (muitaProsa.length) falhas.push(`decisão com prosa demais (${lista(muitaProsa, v => `${v.id}: ${v.prosa} palavras`)}; referência: até 120): a pergunta, o caso em duas frases e uma frase por opção; o resto está nas figuras ou sai`)
+const comCodigo = volume.filter(v => v.codigo >= 2)
+if (comCodigo.length) falhas.push(`nome de código no texto da decisão (${lista(comCodigo, v => `${v.id}: ${v.codigo}`)}): quem decide lê o produto, não o código; diga o que a tela faz`)
 const opcaoSemCodigo = [...vivo.matchAll(/<input type="radio"[^>]*value="([^"]*)" data-label="([^"]*)"/g)].filter(m => !m[1] || !m[2]).length
 if (opcaoSemCodigo) falhas.push(`opção de <d-answer> sem code ou label (${opcaoSemCodigo}): cada li leva code="1A" e label="A · o que faz"`)
 const foraDoKit = html.replace(/<script>\s*\/\/ html-didatico · kit\b[\s\S]*?<\/script>/g, '')

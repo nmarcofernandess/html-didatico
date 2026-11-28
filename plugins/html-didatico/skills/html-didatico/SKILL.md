@@ -1,6 +1,6 @@
 ---
 name: html-didatico
-description: "Entrada automática do plugin, para todo pedido que não nomeia a forma: 'faz um HTML didático disso', 'me mostra', 'desenha isso', 'não entendi, quero ver', 'me ensina', 'organiza isso pra mim', 'decide comigo'. Lê o pedido e a conversa, inclusive o que já foi decidido nela, escolhe sozinha entre cartão, aula, decisão, montagem, prova ou explicação em texto, e monta. Quem pede não precisa nomear o tipo."
+description: "Só quando pedem um HTML didático pelo nome, ou pedem explicitamente um HTML para entender ou decidir algo ('faz um HTML didático disso', 'faz um HTML disso', 'quero isso em HTML'). Escolhe entre cartão, aula, decisão, montagem e prova, e monta. Pergunta comum de conversa ('me mostra', 'me explica', 'como funciona', 'decide comigo', 'organiza isso') não entra aqui: responde no chat, sem arquivo."
 ---
 
 # HTML Didático

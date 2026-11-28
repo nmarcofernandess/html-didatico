@@ -1,6 +1,6 @@
 ---
 name: prova
-description: "Entrada direta, para quando pedem pelo nome prova, proof, pack, evidências, resultados de execução, 'wireframe de prova', planejamento de verificação ou slots de verificação futura, ou invocam esta skill. Apresenta em HTML a evidência de que algo funciona, respeitando o renderer oficial do projeto; sem renderer confirmado, planeja e preenche a verificação com dados reais. É a forma do 'funciona mesmo?'."
+description: "Só quando pedem pelo nome um HTML de prova, proof, pack de evidências ou wireframe de prova, ou invocam esta skill. Apresenta em HTML a evidência de que algo funciona, respeitando o renderer oficial do projeto. Rodar testes ou mostrar resultados sem pedir esse HTML se responde no chat."
 ---
 
 # Prova

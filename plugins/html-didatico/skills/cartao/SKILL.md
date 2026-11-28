@@ -1,6 +1,6 @@
 ---
 name: cartao
-description: "Entrada direta, para quando pedem um cartão pelo nome ou invocam esta skill. Responde a uma dúvida da conversa em uma página de HTML: a pergunta, o caso em uma linha e até três telas do produto em que a resposta se vê. É a forma do 'me mostra' e do 'não entendi, quero ver'; o pedido que não nomeia a forma entra por html-didatico."
+description: "Só quando pedem um cartão de HTML didático pelo nome ou invocam esta skill. Uma página de HTML: a pergunta, o caso em uma linha e até três telas do produto em que a resposta se vê. 'Me mostra' ou 'não entendi' sem pedir HTML se responde no chat."
 ---
 
 # Cartão

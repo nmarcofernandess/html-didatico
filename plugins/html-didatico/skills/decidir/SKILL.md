@@ -1,6 +1,6 @@
 ---
 name: decidir
-description: "Entrada direta, para quando pedem pelo nome decisões, boards, maquete, wireframe de tela ou alternativas de layout, ou invocam esta skill: 'um board por decisão', 'como está em dev e como ficaria', 'decisões didáticas', uma fila de perguntas abertas de spec, canvas ou revisão (C-03, R-01). Põe cada decisão na mesa para responder vendo o caso: a pergunta com as saídas, as opções lado a lado, a recomendada e 'Responda no chat'. No canvas de Design do Claude sai um board por decisão; fora dele, um HTML com uma aba por decisão; os dois com os componentes do kit. É a forma do 'estou entre A e B'; o pedido que não nomeia a forma entra por html-didatico."
+description: "Só quando pedem pelo nome decisões em HTML, boards de decisão, maquete ou wireframe de tela, ou invocam esta skill. Põe cada decisão na mesa: a pergunta, as opções no mesmo caso, a recomendada e 'Responda no chat'. Revisar spec, escolher entre A e B ou listar perguntas abertas, sem pedir HTML ou board, se responde no chat."
 ---
 
 # Decidir

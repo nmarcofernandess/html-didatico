@@ -6,8 +6,8 @@
   "plugins": [
     {
       "name": "html-didatico",
-      "version": "4.5.0",
-      "description": "Você pede e a entrada automática escolhe a forma. Seis entradas diretas, pela pergunta: Cartão, Aula, Decidir, Montagem, Prova e Explicar.",
+      "version": "4.6.0",
+      "description": "HTML didático quando você pede um HTML. Sete entradas, todas pelo nome: HTML Didático escolhe a forma; Cartão, Aula, Decidir, Montagem e Prova montam a forma pedida; Explicar responde em texto.",
       "source": {
         "source": "local",
         "path": "./plugins/html-didatico"
