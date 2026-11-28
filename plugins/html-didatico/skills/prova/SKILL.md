@@ -5,24 +5,11 @@ description: "Só quando pedem pelo nome um HTML de prova, proof, pack de evidê
 
 # Prova
 
-1. **Núcleo.** Siga o [Núcleo](../../references/nucleo.md). O nó aqui é a
-   afirmação a comprovar e o resultado que a derrubaria; visto e lido separam a
-   evidência do que só foi lido.
-2. **Renderer.** Leia o [playbook Prova](../../references/playbooks/prova.md)
-   antes de criar ou editar HTML. Descubra o renderer e seu contrato. Com
-   renderer oficial, siga o caminho do projeto e trabalhe no template e no CSS
-   quando autorizado. Pack ausente continua nesse caminho; não gere um
-   substituto manual apresentado como oficial.
-3. **Sem renderer confirmado,** e só então, use o fluxo manual de planejamento e
-   preenchimento do playbook, com comandos e aceites reais e resultados
-   observados.
-4. **Entrega.** Confira veredito, etapas, evidências e fontes, e aplique o
-   [contrato HTML](../../references/html-portatil.md) compatível com o projeto.
+O nó é a afirmação a comprovar e o resultado que a derrubaria. Leia o
+[playbook Prova](../../references/playbooks/prova.md) antes de criar ou editar
+HTML: descubra o renderer do projeto e siga o caminho dele; só sem renderer
+confirmado use o planejamento e preenchimento manual, com comandos e aceites reais.
 
-Uma explicação que cita provas não vira prova; maquete de tela é de Decidir.
-Veja o [roteamento](../../references/roteamento.md).
+Explicação que cita provas não vira prova; maquete de tela é de Decidir.
 
-Toda entrega cumpre os [Padrões](../../references/padroes.md): a forma segue o
-conteúdo, a abertura situa quem não viu a conversa e a página em HTML só sai
-depois de vista, com o [check](../../scripts/check.mjs) rodado. Entregue, avalie
-o [Acervo](../../references/acervo.md).
+Toda entrega segue o [Núcleo](../../references/nucleo.md) e os [Padrões](../../references/padroes.md); HTML só sai depois do [check](../../scripts/check.mjs) e dos screenshots dele.

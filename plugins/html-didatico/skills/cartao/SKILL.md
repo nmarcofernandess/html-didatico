@@ -5,26 +5,12 @@ description: "Só quando pedem um cartão de HTML didático pelo nome ou invocam
 
 # Cartão
 
-Uma dúvida, uma página. O cartão é curto porque o entendimento está pronto.
+Uma dúvida, uma página. Siga o [playbook Cartão](../../references/playbooks/cartao.md):
+conte a explicação em poucas frases, marque as telas que elas citam e desenhe essas
+telas no mesmo caso, com os [componentes](../../references/kit/componentes.md), a
+partir de `node scripts/montar.mjs --novo cartao <destino.html>` (raiz do plugin).
 
-1. **Núcleo.** Siga o [Núcleo](../../references/nucleo.md): entenda o assunto na
-   fonte, ache o nó e releia cada fato.
-2. **Playbook.** Siga o [playbook Cartão](../../references/playbooks/cartao.md):
-   conte a explicação em poucas frases, marque as telas que elas citam e desenhe
-   essas telas no mesmo caso.
-3. **Base.** O arquivo nasce de `node scripts/montar.mjs --novo cartao <destino.html>`,
-   a partir da raiz do plugin. Só o corpo muda, com os [componentes](../../references/kit/componentes.md), conforme o
-   [contrato HTML](../../references/html-portatil.md).
-4. **Revisão e entrega.** Faça as duas leituras do playbook, com a
-   [leitura pela figura](../../references/visual/design.md#leitura-pela-figura).
-   Entregue o arquivo e, em duas ou três linhas, as telas, a objeção mais forte
-   e o que não foi conferido; o visto e o lido ficam no estado do cartão.
+Chamado pelo nome, o cartão governa. Conteúdo que pede mais de três telas ou dois
+casos: diga na entrega e proponha a Aula; escolha aberta é de Decidir.
 
-Chamado pelo nome, o cartão governa. Se o conteúdo pede mais de três telas ou
-dois casos, diga isso na entrega e proponha a Aula; uma escolha aberta é de
-Decidir. Veja o [roteamento](../../references/roteamento.md).
-
-Toda entrega cumpre os [Padrões](../../references/padroes.md): a forma segue o
-conteúdo, a abertura situa quem não viu a conversa e a página em HTML só sai
-depois de vista, com o [check](../../scripts/check.mjs) rodado. Entregue, avalie
-o [Acervo](../../references/acervo.md).
+Toda entrega segue o [Núcleo](../../references/nucleo.md) e os [Padrões](../../references/padroes.md); HTML só sai depois do [check](../../scripts/check.mjs) e dos screenshots dele.

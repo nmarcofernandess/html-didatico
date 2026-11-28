@@ -5,24 +5,13 @@ description: "Só quando invocam esta skill pelo nome (html-didatico:explicar). 
 
 # Explicar
 
-1. **Núcleo.** Siga o [Núcleo](../../references/nucleo.md) e
-   [Reconstruir significado](../../references/clareza.md). O nó aqui é a cadeia
-   de causa, do fato ao efeito.
-2. **Modo.** Escolha o menor: explicar em texto, reescrever o artefato indicado
-   ou resumir (TL;DR). Reconstrua objeto, casos, donos e cadeia causal antes das
-   frases.
-3. **Conferência.** Confira objeções previsíveis, paráfrase por um leitor
-   externo e fidelidade às fontes. Revise a expressão pelo
-   [guia interno de escrita](../../references/escrita/guia.md).
-4. **Entrega.** Responda no meio pedido; sem pedido de arquivo, responda no chat,
-   dizendo o que foi visto rodando, o que foi lido e a objeção mais forte. Não
-   force HTML, relatório ritual, fase de método ou arquivo de status.
+O nó é a cadeia de causa, do fato ao efeito. Siga [Reconstruir significado](../../references/clareza.md):
+escolha o menor modo (explicar, reescrever o artefato indicado ou TL;DR),
+reconstrua objeto, casos, donos e causa antes das frases, passe pelos portões e
+revise a frase pela [escrita](../../references/conteudo.md#4-escrita).
 
-Se o significado já está resolvido e o pedido é só gramática e ritmo, use
-diretamente o guia interno de escrita. Se pedirem para ver, a forma sai do
-[roteamento](../../references/roteamento.md), com o playbook dela.
+Responda no meio pedido; sem pedido de arquivo, no chat, com o visto, o lido e a
+objeção mais forte. Não force HTML. Se pedirem para ver, a forma sai do
+[roteamento](../../references/roteamento.md).
 
-Toda entrega cumpre os [Padrões](../../references/padroes.md): a forma segue o
-conteúdo, a abertura situa quem não viu a conversa e a página em HTML só sai
-depois de vista, com o [check](../../scripts/check.mjs) rodado. Entregue, avalie
-o [Acervo](../../references/acervo.md).
+Toda entrega segue o [Núcleo](../../references/nucleo.md) e os [Padrões](../../references/padroes.md); HTML só sai depois do [check](../../scripts/check.mjs) e dos screenshots dele.
