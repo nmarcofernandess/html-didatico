@@ -5,10 +5,12 @@
 //   escreve starter.html, pecas.html (a folha de peças, gerada do registro de componentes) e componentes.md.
 // Também reembute o kit atual num documento 4.x já escrito:  node scripts/montar.mjs --atualizar <arquivo.html>
 // E cria um documento novo a partir de uma base pronta:   node scripts/montar.mjs --novo <base> <destino.html>
+// Com --ds <pasta do DS> [--ds-ref <branch@commit>], em --corpo, --novo ou --atualizar, o design system do produto
+// entra inteiro por script (tokens convertidos, bundle.css, React 18 e bundle.js); a IA escreve só componente e props.
 
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
-import { css, documento, FIM, HD, INI, js, ler, raiz, sprite } from './kit.mjs'
+import { css, documento, DS_FIM, DS_INI, FIM, HD, INI, js, ler, montarDS, raiz, sprite } from './kit.mjs'
 
 const esc = HD.esc
 
@@ -51,20 +53,31 @@ Valem em qualquer \`w-*\`: \`mark\` (a caneta contorna ou realça; em \`w-code\`
 
 ${GRUPOS.map(([grupo, , frase]) => `## ${grupo}\n\n${frase}\n\n${Object.values(HD.componentes).filter(c => c.grupo === grupo).map(c => `### \`<${c.tag}>\`\n\n${c.doc}\n\n${Object.entries(c.props).map(([k, v]) => `- \`${k}\`: ${v}`).join('\n') || '- só filhos'}\n${c.ex ? `\n\`\`\`html\n${c.ex}\n\`\`\`\n` : ''}`).join('\n')}`).join('\n')}`
 
+const arg = nome => { const k = process.argv.indexOf(nome); return k >= 0 ? process.argv[k + 1] : undefined }
+const carregarDS = pasta => {
+  try { return montarDS(resolve(pasta), arg('--ds-ref')) } catch (e) { console.error(`--ds: ${e.message}`); process.exit(1) }
+}
+const dsPedido = arg('--ds') && carregarDS(arg('--ds'))
+// Troca (ou tira) o bloco do DS de um documento já montado; sem bloco novo, o documento fica sem DS de produto.
+const trocarDS = (html, bloco) => {
+  const a = html.indexOf(DS_INI), b = html.indexOf(DS_FIM)
+  const sem = a >= 0 && b > a ? html.slice(0, a) + html.slice(b + DS_FIM.length).replace(/^\n/, '') : html
+  return bloco ? sem.replace(/(<svg class="sprite"[\s\S]*?<\/svg>\n)/, (m) => m + bloco + '\n') : sem
+}
 const BASES = { cartao: 'ouro/cartao.html', aula: 'ouro/aula.html', decidir: 'ouro/decidir.html', prova: 'ouro/prova.html', montagem: 'ouro/montagem.html', maquete: 'ouro/maquete.html', starter: 'starter.html' }
 const i = process.argv.indexOf('--atualizar'), n = process.argv.indexOf('--novo'), c = process.argv.indexOf('--corpo')
 if (c >= 0) {
   // Documento a partir de um corpo escrito só com componentes: o kit entra inteiro, o corpo como está.
   // O <title> sai do <d-cover> (o filho) quando não vem por argumento. Um <style data-pagina> no corpo vira o bloco "desta página".
-  const [origem, destino, tituloArg] = process.argv.slice(c + 1)
-  if (!origem || !destino) { console.error('Uso: node scripts/montar.mjs --corpo <corpo.html> <destino.html> ["título"]'); process.exit(1) }
+  const [origem, destino, tituloArg] = process.argv.slice(c + 1).filter((v, k, l) => !v.startsWith('--') && !(l[k - 1] ?? '').startsWith('--ds'))
+  if (!origem || !destino) { console.error('Uso: node scripts/montar.mjs --corpo <corpo.html> <destino.html> ["título"] [--ds <pasta> [--ds-ref <ref>]]'); process.exit(1) }
   let corpo = readFileSync(resolve(origem), 'utf8')
   const estilo = corpo.match(/<style data-pagina>([\s\S]*?)<\/style>/)
   corpo = corpo.replace(/<style data-pagina>[\s\S]*?<\/style>\s*/, '')
   const titulo = tituloArg ?? corpo.match(/<d-cover[^>]*>([\s\S]*?)<\/d-cover>/)?.[1].replace(/<[^>]+>/g, '').trim() ?? 'html-didatico'
   mkdirSync(dirname(resolve(destino)), { recursive: true })
-  writeFileSync(resolve(destino), documento({ titulo, corpo, cssDaPagina: estilo ? estilo[1].trim() + '\n' : '' }))
-  console.log(`montado: ${resolve(destino)}`)
+  writeFileSync(resolve(destino), documento({ titulo, corpo, cssDaPagina: estilo ? estilo[1].trim() + '\n' : '', ds: dsPedido?.bloco }))
+  console.log(`montado: ${resolve(destino)}${dsPedido ? `\ndesign system: ${dsPedido.nome}${dsPedido.ref ? ` · ${dsPedido.ref}` : ''} (use ds="${dsPedido.nome}" em <w-ds>)` : ''}`)
 } else if (n >= 0) {
   // O documento nasce de uma cópia: o kit chega inteiro e ninguém o redigita. Depois é só trocar o corpo.
   const base = BASES[process.argv[n + 1]], destino = process.argv[n + 2]
@@ -72,8 +85,9 @@ if (c >= 0) {
   const alvo = resolve(destino)
   if (existsSync(alvo)) { console.error(`Já existe: ${alvo}. Escolha outro nome ou edite esse arquivo.`); process.exit(1) }
   mkdirSync(dirname(alvo), { recursive: true })
-  copyFileSync(resolve(raiz, 'references/kit', base), alvo)
-  console.log(`criado: ${alvo}\nbase: references/kit/${base}\nTroque o título, a capa e o corpo. O bloco do kit, o sprite e o script ficam como estão.`)
+  // O DS de exemplo do ouro não vai para o documento: só o do produto, quando --ds vem.
+  writeFileSync(alvo, trocarDS(readFileSync(resolve(raiz, 'references/kit', base), 'utf8'), dsPedido?.bloco))
+  console.log(`criado: ${alvo}\nbase: references/kit/${base}${dsPedido ? `\ndesign system: ${dsPedido.nome}${dsPedido.ref ? ` · ${dsPedido.ref}` : ''}` : ""}\nTroque o título, a capa e o corpo. O bloco do kit, o sprite e o script ficam como estão.`)
 } else if (i >= 0) {
   const alvo = resolve(process.argv[i + 1])
   let html = readFileSync(alvo, 'utf8')
@@ -88,6 +102,7 @@ if (c >= 0) {
   }
   html = html.slice(0, a) + INI + '\n' + css + '\n' + html.slice(b)
   html = html.replace(/<svg class="sprite"[\s\S]*?<\/svg>/, sprite)
+  if (dsPedido) html = trocarDS(html, dsPedido.bloco)
   html = html.replace(/<script>\n\/\/ html-didatico · kit[\s\S]*?<\/script>/, () => `<script>\n${js}\n</script>`)
   writeFileSync(alvo, html)
   console.log('kit atualizado em', alvo)
@@ -103,7 +118,9 @@ if (c >= 0) {
     const estilo = corpo.match(/<style data-pagina>([\s\S]*?)<\/style>/)
     corpo = corpo.replace(/<style data-pagina>[\s\S]*?<\/style>\s*/, '')
     const titulo = corpo.match(/<d-cover[^>]*>([\s\S]*?)<\/d-cover>/)?.[1].replace(/<[^>]+>/g, '').trim() ?? f
-    writeFileSync(resolve(raiz, 'references/kit/ouro', f.replace('.body.html', '.html')), documento({ titulo, corpo, cssDaPagina: estilo ? estilo[1].trim() + '\n' : '' }))
+    const pastaDS = resolve(raiz, 'references/kit/ouro', f.replace('.body.html', '.ds'))
+    const ds = existsSync(pastaDS) ? carregarDS(pastaDS).bloco : ''
+    writeFileSync(resolve(raiz, 'references/kit/ouro', f.replace('.body.html', '.html')), documento({ titulo, corpo, cssDaPagina: estilo ? estilo[1].trim() + '\n' : '', ds }))
   }
   console.log(`montado: references/kit/starter.html, pecas.html, componentes.md (${Object.keys(HD.componentes).length} componentes) e ${ouro.length} exemplo(s)-ouro`)
 }

@@ -17,11 +17,10 @@ a gramática é esta.
 
 - A opção se chama pelo que faz ("A · Sem teto"). Nenhum código de nota (C-03,
   "quadro 18"): mostre o fato ou leve a ele por link.
-- **Tudo no design system real do produto.** A tela atual é o print (`w-shot`) ou
-  a tela remontada com os componentes do produto (`w-ds`); cada opção, a
-  recomendada primeiro, com os mesmos componentes, itens e textos, porque quem
-  decide escolhe a tela que o produto terá. Wireframe só quando o produto não tem
-  design system que se ache, e o chat diz isso ([Design](visual/design.md#o-produto-de-quem-pede)).
+- **No design system do produto, como base.** A tela de hoje é o print
+  (`w-shot`) ou o componente do produto com os dados do caso (`w-ds`); cada
+  opção, a recomendada primeiro, parte dela e mostra a mudança marcada
+  ([Design](visual/design.md#o-produto-de-quem-pede)).
 - Tela de celular (`w-ds w="390"`) em `<d-cols>`, uma por opção; tela de desktop
   uma por linha (`d-part desk`). Cada tela com `state`; a recomendada com
   `w-fig mark`.
@@ -65,21 +64,20 @@ mudam o sistema vão para o chat. Achado de revisão não é decisão.
 
 ## HTML com uma aba por decisão
 
-`node scripts/montar.mjs --novo decidir <destino.html>`, a partir da raiz do
-plugin, e troque o conteúdo do [decidir-ouro](kit/ouro/decidir.body.html):
+`node scripts/montar.mjs --novo decidir <destino.html> --ds <pasta do DS>`, a
+partir da raiz do plugin, e troque o conteúdo do [decidir-ouro](kit/ouro/decidir.body.html):
 
 - Um `d-tab` por decisão, numeradas, painel com `id="duvida-n"`. Uma decisão só
   e nenhuma lei: sem barra de abas.
-- Na aba: a pergunta como título da primeira `d-part`, com a tela atual e o que
-  acontece; "As saídas, no mesmo caso", uma `w-fig` com `w-ds` e `state` por
-  opção; "Sua resposta", o `<d-answer>`.
+- Na aba: cada parte com `kicker` ("01 · Aberta · muda o sistema") e o título
+  que pergunta ou conclui; a tela de hoje com o caminho numerado do dado
+  (`w-flow`, o valor em cada etapa); cenários da mesma tela num `w-states`; "As
+  saídas, no mesmo caso", uma `w-fig` com `w-ds` e `state` por opção; "Sua
+  resposta", o `<d-answer>`.
 - Depois das abas, `<d-answers>`; fechando a barra, a aba Leis (Data | Lei |
   Origem) quando algo já foi decidido.
-- O design system entra uma vez, num `<template data-ds="nome">` com o CSS da
-  fonte (o build do repositório, o `bundle.css` do design system no Claude); cada
-  `<w-ds ds="nome">` mostra a tela isolada do kit. Componente que só existe em
-  JavaScript monta no evento `hd:ds` (`detail.root`, `detail.id`), com o bundle
-  num `<script>`.
+- O design system entra uma vez, por `--ds <pasta>` no `montar.mjs`; cada
+  `<w-ds ds="nome">` mostra a tela isolada do kit.
 - Print real em `w-shot`, inteiro e legível, com a data.
 
 ## O ciclo e a resposta do chat

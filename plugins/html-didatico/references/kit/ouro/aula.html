@@ -263,6 +263,9 @@ main + .d-pager { margin-top: var(--gap-part); border-top: var(--line) solid var
 .d-part[data-quadro] + .d-part[data-quadro], .d-steps > .d-part[data-quadro] + .d-part { border-top: 0; }
 .d-part[data-quadro] > .part__n { grid-row: 1 / span 2; min-width: 4.5rem; font: 400 var(--text-numeral)/0.78 var(--font-display); letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px var(--color-wire); user-select: none; }
 .d-part[data-quadro] > .part__n:empty { display: none; }
+.part__kicker { margin: 0 0 var(--s-2); font: 600 var(--ui-meta)/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-3); }
+.d-part[data-quadro] > .part__kicker { grid-column: 1 / -1; margin: 0; }
+.d-part[data-quadro]:has(> .part__kicker) > .part__n { grid-row: 2 / span 2; }
 .d-part[data-quadro] > .part__n:empty ~ * { grid-column: 1 / -1; }
 .d-part[data-quadro] > h2 { align-self: end; }
 .d-part[data-quadro] > .part__answer { max-width: 51rem; font-size: var(--text-lead); line-height: 1.3; color: var(--color-ink-3); }
@@ -534,8 +537,11 @@ html:not(.js) .d-answers { display: none; }
 .w-shot > .shot__falta { display: grid; place-items: center; aspect-ratio: var(--ratio, 16/10); padding: var(--inset-surface); background: repeating-linear-gradient(135deg, transparent 0 9px, var(--color-rule) 9px 10px); color: var(--color-ink-2); font: 700 var(--ui-text)/1.4 var(--font-body); text-align: center; }
 /* A tela no design system do produto: a moldura é do kit, o que está dentro é do produto, numa raiz de sombra.
    Tela larga rola dentro da figura; o celular fica na largura que o produto desenha. */
-.w-ds { display: grid; gap: var(--gap-tied); min-width: 0; }
+.w-ds { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-tied); min-width: 0; }
 .w-ds > .ds__bar { margin: 0; font: 700 var(--ui-meta)/1.3 var(--font-body); color: var(--color-ink-2); }
+.w-ds > .ds__bar:empty { display: none; }
+.w-ds > .ds__bar { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); justify-content: space-between; }
+.w-ds .ds__ref { font: 500 var(--ui-meta)/1.3 var(--font-mono); color: var(--color-ink-3); }
 .w-ds > .ds__screen { display: block; width: var(--ds-w, 100%); max-width: 100%; overflow-x: auto; border-radius: var(--radius-m); }
 
 /* Peças que o leitor mexe: os controles são de verdade (botão, régua, lista) e têm alvo de toque. */
@@ -1424,7 +1430,7 @@ html:not(.js) .d-answers { display: none; }
 // e é o contrato que uma versão React (Remotion) repete: mesmo nome, mesmas props, mesma saída.
 // d-* monta o documento (capa, parte, abas). w-* desenha o wireframe e o blueprint da figura.
 ;(() => {
-  const VERSAO = '4.7.0'
+  const VERSAO = '4.9.0'
   // Um atributo sem valor chega como true. Como texto, true é vazio: value="" não escreve "true".
   const esc = s => (s === true ? '' : String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]))
   const lista = s => (s && s !== true ? String(s).split('|').map(x => x.trim()).filter(Boolean) : [])
@@ -1493,7 +1499,7 @@ html:not(.js) .d-answers { display: none; }
   })
   def('d-part', {
     grupo: 'Documento', doc: 'Uma parte: um assunto, um título, uma figura. Com answer, vira quadro de aula: o numeral, a pergunta, a resposta em uma linha, a figura em largura total e a regra que fica. Sem answer, a figura (w-fig, tabela ou slot="fig") vai para a coluna da direita.',
-    props: { title: 'o título da parte, de preferência a pergunta do leitor', answer: 'a resposta em uma linha, com **o trecho que decide** em negrito; liga o quadro', rule: 'a regra que o quadro deixa, em uma frase, depois da figura', n: 'o marcador do quadro quando não é o número do passo (A, B, C)', id: 'âncora', wide: 'empilha texto e figura em largura total', desk: 'empilha e abre a figura até a largura de um desktop, para a tela de produto inteira, uma por linha' },
+    props: { title: 'o título da parte, de preferência a pergunta do leitor', answer: 'a resposta em uma linha, com **o trecho que decide** em negrito; liga o quadro', rule: 'a regra que o quadro deixa, em uma frase, depois da figura', n: 'o marcador do quadro quando não é o número do passo (A, B, C)', kicker: 'o sobretítulo, número e estado da parte ("01 · Aberta · muda o sistema"); o título diz a pergunta ou a conclusão', id: 'âncora', wide: 'empilha texto e figura em largura total', desk: 'empilha e abre a figura até a largura de um desktop, para a tela de produto inteira, uma por linha' },
     ex: '<d-part title="O que separa um exame do outro?" answer="A **régua**: a faixa que diz se o número está bom." rule="Mudou a régua, é outro exame."><w-fig cap="160 mg/dL em duas réguas"><w-ruler label="Triglicerídeos" tags="sem jejum" max="300" unit="mg/dL" cut="175" value="160" verdict="dentro do desejável" tone="ok"></w-ruler></w-fig></d-part>',
     html: (p, k, el) => {
       const fig = filhos(el, '.w-fig, table.table, [slot="fig"]')
@@ -1501,7 +1507,7 @@ html:not(.js) .d-answers { display: none; }
       const quadro = p.answer && p.answer !== true
       const lado = fig.length && !p.wide && !p.desk && !quadro
       const resto = [...el.childNodes].filter(n => !fig.includes(n)).map(html).join('')
-      const titulo = p.title ? `<h2>${esc(p.title)}</h2>` : ''
+      const titulo = (p.kicker && p.kicker !== true ? `<p class="part__kicker">${esc(p.kicker)}</p>` : '') + (p.title ? `<h2>${esc(p.title)}</h2>` : '')
       const figuras = fig.map(f => f.outerHTML).join('')
       const id = p.id || (p.title ? slug(p.title) : undefined)
       if (quadro) {
@@ -1781,12 +1787,16 @@ html:not(.js) .d-answers { display: none; }
 
   // A tela no design system real do produto. O CSS do produto mora num <template data-ds="nome"> da página e só
   // veste o que está dentro da tela: em ligar(), a tela vira uma raiz de sombra, e nem o kit vaza para o produto
-  // nem o produto para o kit. A moldura, a legenda, o estado e a caneta continuam sendo do kit (w-fig por fora).
+  // nem o produto para o kit. Com componente, quem desenha é o bundle do produto (montar.mjs --ds): a tela de hoje é
+  // o componente com as props do caso; uma variação parte de outra tela (de) e traz só o que muda, marcado (muda).
   def('w-ds', {
-    grupo: 'Tela', doc: 'A tela no design system real do produto: os componentes dele, com os dados do caso, isolados do kit. O CSS do produto vem num template data-ds com o mesmo nome, na página. Os filhos são a marcação que os componentes do produto geram, ou ficam vazios para um script da página montar os componentes (evento hd:ds). Vai dentro de w-fig, que diz o estado e a fonte.',
-    props: { ds: 'o nome do design system, igual ao data-ds do template com o CSS dele', title: 'o nome da tela, como no produto', w: 'a largura da tela em px, como o produto a desenha (390 no celular); sem w, a da figura' },
+    grupo: 'Tela', doc: 'A tela no design system real do produto, isolada do kit. O DS entra uma vez por montar.mjs --ds (template data-ds). Com componente, o bundle do produto desenha a tela com as props de um <script type="application/json"> filho; sem componente, os filhos são a marcação do produto (DS só com CSS). Variação: de aponta outra w-ds e o JSON e um <style> filho trazem só o que muda; muda marca na tela o que mudou. Vai dentro de w-fig, que diz o estado.',
+    props: { ds: 'o nome do design system, igual ao data-ds do template', title: 'o nome da tela, como no produto', w: 'a largura da tela em px (390 no celular); sem w, a da figura', componente: 'o componente do bundle que desenha a tela (leia o README dele antes das props)', de: 'o id de outra w-ds de onde esta parte (as props se fundem)', muda: 'os seletores do que mudou, marcados pela caneta' },
     ex: '<w-ds ds="exemplo" title="Resultado"><p class="x-row"><span>HDL-Colesterol</span><b>38 mg/dL</b><span class="x-chip">Baixo</span></p></w-ds>',
-    html: (p, k) => raiz('div', 'w-ds', p, `${p.title && p.title !== true ? `<p class="ds__bar">${esc(p.title)}</p>` : ''}<div class="ds__screen" data-ds="${esc(p.ds ?? '')}"${p.w && p.w !== true ? ` style="--ds-w:${esc(p.w)}px"` : ''}>${k}</div>`),
+    html: (p, k) => {
+      const d = ['componente', 'de', 'muda'].filter(n => p[n] && p[n] !== true).map(n => ` data-${n}="${esc(p[n])}"`).join('')
+      return raiz('div', 'w-ds', { ...p, de: undefined }, `<p class="ds__bar">${p.title && p.title !== true ? `<span>${esc(p.title)}</span>` : ''}</p><div class="ds__screen" data-ds="${esc(p.ds ?? '')}"${d}${p.w && p.w !== true ? ` style="--ds-w:${esc(p.w)}px"` : ''}>${k}</div>`)
+    },
   })
 
   // Peças que o leitor mexe. A regra que é transição vira w-states; a que é conta vira w-sim.
@@ -2186,25 +2196,73 @@ html:not(.js) .d-answers { display: none; }
   // Telas do produto: o CSS do template do mesmo nome entra na raiz de sombra, com :root, html e body lidos como
   // a própria tela. A caneta do kit (data-mark) atravessa a fronteira pela variável, que a sombra herda.
   const paraTela = t => t.replace(/:root\b/g, ':host').replace(/(^|[{},\s])(html|body)(?=[\s{,.:[>])/g, '$1:host')
-  const CANETA = ':host{display:block}.ds-root{min-width:0}[data-mark]{outline:2px solid var(--color-mark);outline-offset:3px;border-radius:4px}'
+  const CANETA = ':host{display:block}.ds-root{min-width:0}.ds-erro{margin:0;padding:12px;font:600 13px/1.4 system-ui;color:#b42318;background:#fef3f2;border:1px dashed #b42318;border-radius:6px}[data-mark]{outline:2px solid var(--color-mark);outline-offset:3px;border-radius:4px}'
+  const ehObjeto = v => v && typeof v === 'object' && !Array.isArray(v)
+  const fundir = (base, muda) => {
+    if (!ehObjeto(base) || !ehObjeto(muda)) return muda
+    const r = { ...base }
+    for (const k of Object.keys(muda)) r[k] = fundir(base[k], muda[k])
+    return r
+  }
+  // As props saem do <script type="application/json"> filho; a opção funde as dela sobre as da tela de hoje.
+  const propsDa = tela => {
+    if (tela.dsProps === undefined) {
+      const s = [...tela.children].find(c => c.matches('script[type="application/json"]'))
+      try { tela.dsProps = s ? JSON.parse(s.textContent) : null } catch (e) { tela.dsProps = { erro: `JSON das props inválido: ${e.message}` } }
+      s?.remove()
+    }
+    return tela.dsProps
+  }
+  // JSON não carrega elemento: {"$": "Chip", "props": {…}, "children": "Baixo"} vira o componente do bundle (ou a tag).
+  const elementos = (v, R, lib) => Array.isArray(v) ? v.map(x => elementos(x, R, lib))
+    : !ehObjeto(v) ? v
+    : typeof v.$ === 'string' ? R.createElement(lib[v.$] ?? v.$, elementos(v.props ?? {}, R, lib), ...[].concat(elementos(v.children ?? [], R, lib)))
+    : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, elementos(x, R, lib)]))
+  const telaDe = id => [...document.querySelectorAll('.w-ds')].find(w => w.id === id)?.querySelector(':scope > .ds__screen')
+  const desenhar = (tela, sombra, palco, t) => {
+    const erro = msg => {
+      tela.dataset.dsErro = msg
+      palco.replaceChildren(Object.assign(document.createElement('p'), { className: 'ds-erro', textContent: msg }))
+    }
+    const proprias = propsDa(tela)
+    const estilos = [...palco.children].filter(c => c.tagName === 'STYLE')
+    sombra.append(...estilos)
+    const de = tela.dataset.de, base = de && telaDe(de)
+    if (de && !base) return erro(`a opção parte de "${de}", que não existe na página`)
+    const nome = tela.dataset.componente || base?.dataset.componente
+    if (!nome) return
+    if (proprias?.erro) return erro(proprias.erro)
+    const ns = t?.dataset.ns, R = window.React, D = window.ReactDOM, Comp = ns && window[ns]?.[nome]
+    if (!t) return erro('falta o design system: monte com montar.mjs --ds <pasta do DS>')
+    if (!R || !D || !Comp) return erro(`o bundle de ${ns || tela.dataset.ds} não tem ${nome}: confira o nome no README do componente`)
+    const props = base ? fundir(propsDa(base) ?? {}, proprias ?? {}) : (proprias ?? {})
+    try {
+      const r = D.createRoot(palco)
+      D.flushSync(() => r.render(R.createElement(Comp, elementos(props, R, window[ns]))))
+    } catch (e) { return erro(`${nome} falhou ao montar: ${e.message}`) }
+    if (tela.dataset.muda) for (const el of palco.querySelectorAll(tela.dataset.muda)) el.setAttribute('data-mark', '')
+  }
   const ligarTelas = () => {
     for (const tela of document.querySelectorAll('.w-ds > .ds__screen')) {
       if (tela.dataset.ligado || !tela.attachShadow) continue
       tela.dataset.ligado = '1'
       const nome = tela.dataset.ds
       const sombra = tela.attachShadow({ mode: 'open' })
-      for (const t of document.querySelectorAll('template[data-ds]')) {
-        if (t.dataset.ds !== nome) continue
-        for (const n of [...t.content.cloneNode(true).childNodes]) {
-          if (n.nodeName === 'STYLE') n.textContent = paraTela(n.textContent)
-          sombra.append(n)
-        }
+      const t = [...document.querySelectorAll('template[data-ds]')].find(x => x.dataset.ds === nome)
+      if (t) for (const n of [...t.content.cloneNode(true).childNodes]) {
+        if (n.nodeName === 'STYLE') n.textContent = paraTela(n.textContent)
+        sombra.append(n)
       }
       const palco = document.createElement('div')
       palco.className = 'ds-root'
+      propsDa(tela)
       palco.append(...tela.childNodes)
       sombra.append(Object.assign(document.createElement('style'), { textContent: CANETA }), palco)
       tela.dsRoot = palco
+      // A figura diz de qual commit é o design system: a tela de hoje envelhece quando o DS é sincronizado de novo.
+      const barra = tela.parentElement.querySelector(':scope > .ds__bar')
+      if (t?.dataset.ref && barra) barra.append(Object.assign(document.createElement('span'), { className: 'ds__ref', textContent: `design system · ${t.dataset.ref}` }))
+      desenhar(tela, sombra, palco, t)
       document.dispatchEvent(new CustomEvent('hd:ds', { detail: { id: tela.parentElement.id, ds: nome, root: palco } }))
     }
   }

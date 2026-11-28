@@ -55,6 +55,7 @@ Uma parte: um assunto, um título, uma figura. Com answer, vira quadro de aula: 
 - `answer`: a resposta em uma linha, com **o trecho que decide** em negrito; liga o quadro
 - `rule`: a regra que o quadro deixa, em uma frase, depois da figura
 - `n`: o marcador do quadro quando não é o número do passo (A, B, C)
+- `kicker`: o sobretítulo, número e estado da parte ("01 · Aberta · muda o sistema"); o título diz a pergunta ou a conclusão
 - `id`: âncora
 - `wide`: empilha texto e figura em largura total
 - `desk`: empilha e abre a figura até a largura de um desktop, para a tela de produto inteira, uma por linha
@@ -417,11 +418,14 @@ Um print real da tela, numa moldura. Sem src, o espaço hachurado diz que o prin
 
 ### `<w-ds>`
 
-A tela no design system real do produto: os componentes dele, com os dados do caso, isolados do kit. O CSS do produto vem num template data-ds com o mesmo nome, na página. Os filhos são a marcação que os componentes do produto geram, ou ficam vazios para um script da página montar os componentes (evento hd:ds). Vai dentro de w-fig, que diz o estado e a fonte.
+A tela no design system real do produto, isolada do kit. O DS entra uma vez por montar.mjs --ds (template data-ds). Com componente, o bundle do produto desenha a tela com as props de um <script type="application/json"> filho; sem componente, os filhos são a marcação do produto (DS só com CSS). Variação: de aponta outra w-ds e o JSON e um <style> filho trazem só o que muda; muda marca na tela o que mudou. Vai dentro de w-fig, que diz o estado.
 
-- `ds`: o nome do design system, igual ao data-ds do template com o CSS dele
+- `ds`: o nome do design system, igual ao data-ds do template
 - `title`: o nome da tela, como no produto
-- `w`: a largura da tela em px, como o produto a desenha (390 no celular); sem w, a da figura
+- `w`: a largura da tela em px (390 no celular); sem w, a da figura
+- `componente`: o componente do bundle que desenha a tela (leia o README dele antes das props)
+- `de`: o id de outra w-ds de onde esta parte (as props se fundem)
+- `muda`: os seletores do que mudou, marcados pela caneta
 
 ```html
 <w-ds ds="exemplo" title="Resultado"><p class="x-row"><span>HDL-Colesterol</span><b>38 mg/dL</b><span class="x-chip">Baixo</span></p></w-ds>

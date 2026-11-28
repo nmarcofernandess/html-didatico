@@ -229,8 +229,9 @@ for (const { w, tema, chave } of passadas) {
     const palavrasForaDeTabela = prosa.filter(el => !el.closest('table')).reduce((n, el) => n + [...el.childNodes].filter(c => c.nodeType === 3).map(c => c.textContent.trim()).join(' ').split(/\s+/).filter(Boolean).length, 0)
 
     // Tabela no lugar da figura (references/padroes.md#figura-desenha-tabela-ordena): conta as palavras de cada célula.
-    // Fora da conta: a tabela da resposta (d-answer) e as abas Leis e Roadmap, que são tabelas por natureza.
-    const porNatureza = t => t.closest('.d-answer') || /^(Leis|Decretos|Roadmap)$/i.test(t.closest('.tabs__panel')?.dataset.label ?? '')
+    // Fora da conta: a tabela da resposta (d-answer), o índice do mapa e as leis (table[data-indice]) e as abas Leis e
+    // Roadmap, que são tabelas por natureza.
+    const porNatureza = t => t.closest('.d-answer') || t.hasAttribute('data-indice') || /^(Leis|Decretos|Roadmap)$/i.test(t.closest('.tabs__panel')?.dataset.label ?? '')
     const tabelas = [...document.querySelectorAll('table')].filter(visivel).filter(t => !porNatureza(t)).map(t => {
       const cel = [...t.querySelectorAll('td')].map(td => td.textContent.trim().split(/\s+/).filter(Boolean).length)
       const parte = t.closest('section.d-part')?.querySelector('h2')
@@ -243,7 +244,7 @@ for (const { w, tema, chave } of passadas) {
     const abasSemDesenho = [...document.querySelectorAll('.tabs__panel')].filter(p => !p.parentElement.closest('.tabs__panel'))
       .filter(p => !/^(Leis|Decretos|Roadmap)$/i.test(p.dataset.label ?? ''))
       .filter(p => ![...p.querySelectorAll('figure')].some(desenhada)).map(p => p.dataset.label)
-    const figurasTabela = figs.filter(temTabela).length + [...document.querySelectorAll('.part__fig > table, section.d-part > table')].filter(visivel).length
+    const figurasTabela = figs.filter(temTabela).length + [...document.querySelectorAll('.part__fig > table, section.d-part > table')].filter(visivel).filter(t => !porNatureza(t)).length
     const figurasDesenhadas = figs.filter(desenhada).length
     // Resposta que não responde ao título: pergunta aberta ("O que…?", "Quais…?") respondida com "Sim." ou "Não.".
     const aberta = /^(?:O que|Que|Quais?|Como|Onde|Quem|Quando|Por que|Quanto|Quantos|Quantas|Até onde|De onde)\b/i
@@ -263,6 +264,7 @@ for (const { w, tema, chave } of passadas) {
     const emPar = partesComTitulo.filter(s => s.hasAttribute('data-side')).length
     const matrizSemFonte = [...document.querySelectorAll('.w-matrix:has(> [data-who])')].filter(visivel).filter(m => !m.closest('section.d-part, .tabs__panel')?.querySelector('.d-src')).length
     const linksFora = [...document.querySelectorAll('a[href^="http"]')].filter(visivel).filter(a => !a.closest('.d-src, footer, .d-foot')).map(a => a.textContent.trim().slice(0, 30))
+    const dsErros = [...document.querySelectorAll('.ds__screen[data-ds-erro]')].map(t => `${t.parentElement.querySelector('.ds__bar')?.textContent.trim() || t.dataset.ds}: ${t.dataset.dsErro}`)
     const contaComErro = [...document.querySelectorAll('.sim__out[data-erro]')].map(o => `${o.querySelector('span')?.textContent}: ${o.dataset.erro}`)
 
     const infinitas = [...document.querySelectorAll('*')].filter(el => getComputedStyle(el).animationIterationCount === 'infinite' && getComputedStyle(el).animationName !== 'none').map(rotulo)
@@ -271,7 +273,7 @@ for (const { w, tema, chave } of passadas) {
       rolagemHorizontal: doc.scrollWidth > doc.clientWidth + 1 ? doc.scrollWidth - doc.clientWidth : 0,
       pequeno, caps, contraste, apertado, medida, titulo, figuras, partes, infinitas, semFigura, palavrasForaDeTabela,
       tabelas, abasSemDesenho, figurasTabela, figurasDesenhadas, respostaTorta,
-      semEstado, figsSemEstadoNoDoc, espremida, partesEmPar: [emPar, partesComTitulo.length], matrizSemFonte, linksFora, contaComErro,
+      semEstado, figsSemEstadoNoDoc, espremida, partesEmPar: [emPar, partesComTitulo.length], matrizSemFonte, linksFora, contaComErro, dsErros,
       mono: charsTotal ? +(charsMono / charsTotal * 100).toFixed(1) : 0,
       palavrasPorTela: { max: Math.max(0, ...janelas), mediana: ordenadas[Math.floor(ordenadas.length / 2)] ?? 0 },
       palavrasDeProsa: marcas.reduce((s, m) => s + m.n, 0),
@@ -367,6 +369,7 @@ if (controles.abaMorta.length) falhas.push(`aba que não abre o próprio painel 
 if (controles.estadoMorto.length) falhas.push(`estado de <w-states> que não aparece ao clicar (${controles.estadoMorto.length}): ${lista(controles.estadoMorto, t => `"${t}"`)}`)
 const contasRuins = [...new Set([...maior.contaComErro, ...controles.contaComErro])]
 if (contasRuins.length) falhas.push(`conta de <w-sim> com erro (${contasRuins.length}): ${lista(contasRuins, t => `"${t}"`)}; a expressão usa os nomes das entradas e dos resultados de cima`)
+if (maior.dsErros.length) falhas.push(`tela do design system com erro (${maior.dsErros.length}): ${lista(maior.dsErros, t => t)}`)
 if (tiques.residuo.length) falhas.push(`resíduo no texto: ${lista(tiques.residuo, t => `"${t}"`)}`)
 // Contrato do HTML Didático, lido no arquivo: o kit embutido, nenhum código de nota, opção com nome, dúvida com resposta.
 if (!html.includes('══ KIT ══')) falhas.push('documento fora do kit: parta do starter ou de um exemplo-ouro (montar.mjs --novo ou --corpo), com o kit embutido')

@@ -29,9 +29,8 @@ plugin: html-didatico <versão>
 funcionou.** **Regra candidata** (uma frase). **Onde entraria.**
 ```
 
-Para onde vai: `acervo/candidatos/` na branch `acervo` de
-[nmarcofernandess/html-didatico](https://github.com/nmarcofernandess/html-didatico/tree/acervo/acervo/candidatos),
-fora do pacote, sem versão nem PR. Com git e escrita, commit `acervo: <assunto>`
+Para onde vai: `acervo/candidatos/` na branch `acervo` do repositório
+`nmarcofernandess/html-didatico`, fora do pacote, sem versão nem PR. Com git e escrita, commit `acervo: <assunto>`
 só desse arquivo e `git push origin acervo` (crie a branch de `main` se faltar);
 com API do GitHub, o mesmo caminho e mensagem; sem escrita, o arquivo num bloco
 no fim da resposta, com a linha "Candidata ao acervo do html-didático". No chat,

@@ -59,19 +59,22 @@ componente: ele entra no [kit.js](../kit/kit.js) com exemplo, nunca no documento
 
 ### O produto de quem pede
 
-O plugin não traz o design system de nenhum produto. A tela entra, nesta ordem:
+O plugin não traz o design system de nenhum produto; ele é base, não regra. Ache
+a pasta do DS onde você está: os arquivos do DS publicado no Claude (salve-os com
+`Artifact read`), o build do repositório do produto ou o DS do canvas. Monte com
+`montar.mjs --ds <pasta>`: tokens, CSS, React 18 e bundle entram por script, e a
+figura mostra de que commit é o DS, quando ele diz. Nunca escreva esses bytes.
 
-1. **A tela real:** print do produto ou do documento que ele gera, em `w-shot`,
-   recortado no trecho da parte. Print que quem pede mandou entra sempre, com a data.
-2. **No design system do produto,** em `w-ds`: o CSS dele num `<template data-ds>`
-   e a tela montada com os componentes dele e os dados do caso. É o padrão de toda
-   proposta. Procure antes de desistir: componentes e tokens no repositório, o
-   design system no canvas de Design ou publicado no Claude (`Artifact list` com
-   `type: "Design System"`).
-3. **Wireframe do kit,** só sem design system que se ache, ou quando a parte fala
-   de estrutura e não de aparência. O `state` diz "wireframe" e o chat diz por quê.
+1. **Com bundle:** `<w-ds componente="…">` e as props num `<script
+   type="application/json">`. Antes, leia a página (README) de cada componente que
+   vai usar; props chutadas desenham tela errada.
+2. **Variação:** uma proposta parte da tela de hoje (`de="<id>"`), traz só o
+   que muda (props no JSON, CSS num `<style>` filho) e marca isso (`muda`).
+3. **Reserva, nesta ordem, com o motivo no chat:** DS só com CSS, com a marcação
+   do produto à mão dentro de `w-ds`; print real em `w-shot`, com a data (o que
+   quem pede mandou entra sempre); wireframe do kit, com `state` "wireframe".
 
-Nas três: o componente inteiro, uma tela por linha (`d-part desk`) e o estado em
+Em todas: o componente inteiro, uma tela por linha (`d-part desk`) e o estado em
 `w-fig state`.
 
 ### Método da cena

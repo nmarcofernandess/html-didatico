@@ -1,0 +1,1 @@
+{ "title": "Exemplo", "namespace": "Exemplo", "libraries": [{ "name": "react", "version": "18" }] }

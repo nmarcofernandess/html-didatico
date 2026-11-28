@@ -9,15 +9,15 @@
 // PREFIXO e LARGURA (veja formato.md, ao lado). As figuras são componentes do kit (w-*, d-*).
 //
 // Cada board é escrito com os componentes do kit e pré-renderizado: o kit monta a página num navegador e o board
-// recebe a marcação pronta, sem script, vestida pelo bundle.css do design system HTML Didático instalado no canvas
-// (project/ds/hd/). O canvas edita essa marcação como qualquer outra; nada depende de outro design system.
+// recebe a marcação pronta, sem script, vestida pelo bundle.css que o próprio motor escreve em project/ds/hd/ a partir
+// do kit deste pacote. Nada vem de link: o canvas edita essa marcação como qualquer outra.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const PLUGIN = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
-const { documento, HD, preRenderizar } = await import(pathToFileURL(resolve(PLUGIN, 'scripts/kit.mjs')).href)
+const { css: KIT_CSS, documento, HD, preRenderizar } = await import(pathToFileURL(resolve(PLUGIN, 'scripts/kit.mjs')).href)
 const esc = HD.esc
 
 const PASTA_DS = 'ds/hd'
@@ -102,10 +102,10 @@ const mapa = (cfg, href) => {
   const grupos = GRUPOS.map(([kind, titulo, sub]) => {
     const linhas = D.map((d, i) => [d, i]).filter(([d]) => d.kind === kind)
       .map(([d, i]) => `<tr><td><a href="${href(nome(cfg, i))}">${i + 1} · ${esc(d.short)}</a></td><td data-th="Recomendação">${d.rec}</td></tr>`).join('')
-    return linhas ? `    <d-part title="${titulo}" wide>\n      <p>${sub}</p>\n      <table class="table"><thead><tr><th>Decisão</th><th>Recomendação</th></tr></thead><tbody>${linhas}</tbody></table>\n    </d-part>` : ''
+    return linhas ? `    <d-part title="${titulo}" wide>\n      <p>${sub}</p>\n      <table class="table" data-indice><thead><tr><th>Decisão</th><th>Recomendação</th></tr></thead><tbody>${linhas}</tbody></table>\n    </d-part>` : ''
   }).filter(Boolean).join('\n')
   const leis = cfg.JA_DECIDIDO?.length
-    ? `    <d-part title="Já decidido" wide>\n      <p>Não volta à mesa.</p>\n      <table class="table"><thead><tr><th>Data</th><th>Lei</th><th>Origem</th></tr></thead><tbody>${cfg.JA_DECIDIDO.map(([data, lei, origem]) => `<tr><td>${data}</td><td data-th="Lei">${lei}</td><td data-th="Origem">${origem}</td></tr>`).join('')}</tbody></table>\n    </d-part>`
+    ? `    <d-part title="Já decidido" wide>\n      <p>Não volta à mesa.</p>\n      <table class="table" data-indice><thead><tr><th>Data</th><th>Lei</th><th>Origem</th></tr></thead><tbody>${cfg.JA_DECIDIDO.map(([data, lei, origem]) => `<tr><td>${data}</td><td data-th="Lei">${lei}</td><td data-th="Origem">${origem}</td></tr>`).join('')}</tbody></table>\n    </d-part>`
     : ''
   return `<d-doc>
   <d-pager${indice ? ` up="${esc(`${indice[0]}|${href(indice[1])}`)}"` : ''} next="Começar|${href(nome(cfg, 0))}"></d-pager>
@@ -187,8 +187,10 @@ const canvasPath = resolve(project, 'canvas.json')
 if (!existsSync(canvasPath)) sair(`Não achei ${canvasPath}: aponte para a pasta project/ do canvas.`)
 let canvas
 try { canvas = JSON.parse(readFileSync(canvasPath, 'utf8')) } catch (e) { sair(`canvas.json não é JSON válido: ${e.message}`) }
-if (!(canvas.designSystems ?? []).some(s => String(s.namespace).toLowerCase() === 'hd')) {
-  sair('canvas.json sem o design system HTML Didático (namespace hd) em designSystems: instale antes, como em canvas.md, ao lado deste motor.')
+// O design system HTML Didático vai do kit deste pacote para o canvas: o bundle.css é o kit.css, escrito aqui.
+canvas.designSystems ??= []
+if (!canvas.designSystems.some(s => String(s.namespace).toLowerCase() === 'hd')) {
+  canvas.designSystems.push({ title: 'HTML Didático', namespace: 'hd', source: `plugin html-didatico ${HD.versao}`, copiedAt: new Date().toISOString() })
 }
 const boards = canvas.boards ?? (canvas.boards = {})
 const ehDestaPagina = k => k.startsWith(cfg.PREFIXO) && /^\d{2}\.dc\.html$/.test(k.slice(cfg.PREFIXO.length))
@@ -198,9 +200,9 @@ const novos = [M.arquivo, ...D.map((_, i) => nome(cfg, i))]
 const alheios = novos.filter(f => (boards[f] && boards[f].page !== P.id) || (!boards[f] && existsSync(resolve(project, f))))
 if (alheios.length) sair(`FALHA  ${alheios.join(', ')} já existe e não é da página ${P.id}. Use outro PREFIXO ou outro MAPA.arquivo.`)
 
-const css = resolve(project, PASTA_DS, 'components/bundle.css')
-if (!existsSync(css)) console.warn(`AVISO  ${PASTA_DS}/components/bundle.css não está nesta cópia local; confira no canvas que a cópia do design system tem os componentes usados.`)
-else if (!readFileSync(css, 'utf8').includes('.d-pager')) console.warn(`AVISO  a cópia de ${PASTA_DS}/components/bundle.css é anterior ao d-pager: atualize-a (canvas.md).`)
+const cssDS = resolve(project, PASTA_DS, 'components/bundle.css')
+mkdirSync(dirname(cssDS), { recursive: true })
+writeFileSync(cssDS, KIT_CSS + '\n')
 
 const corpos = [mapa(cfg, a => a), ...D.map((_, i) => board(cfg, i, a => a))]
 semBuraco(corpos, rotulos)
@@ -233,5 +235,5 @@ if (!canvas.pages.some(p => p.id === P.id)) {
 }
 writeFileSync(canvasPath, JSON.stringify(canvas, null, 2) + '\n')
 console.log(`ok: mapa e ${escritos.length} ${escritos.length === 1 ? 'decisão' : 'decisões'} em ${project}`)
-console.log('publicar:', ['project/canvas.json', ...novos.map(f => `project/${f}`)].join(', '))
+console.log('publicar:', ['project/canvas.json', `project/${PASTA_DS}/components/bundle.css`, ...novos.map(f => `project/${f}`)].join(', '))
 if (velhos.length) console.log('remover no publish (null):', velhos.map(f => `project/${f}`).join(', '))
