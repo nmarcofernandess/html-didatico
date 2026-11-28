@@ -111,12 +111,16 @@ então a tela entra, nesta ordem de preferência:
 
 1. **A tela real.** O print do produto rodando, ou do documento que ele gera
    (o PDF, o e-mail), em `w-shot`, recortado no trecho de que a parte fala.
-2. **A tela no design system do produto,** quando ele está à mão (os
-   componentes no repositório, ou instalado no canvas de Design): o componente
-   inteiro, com os dados do caso.
-3. **Remontada em wireframe,** com os componentes do kit, quando nenhuma das
-   duas é possível ou a parte fala de estrutura e não de aparência. O `state`
-   diz "wireframe".
+   Print que quem pede mandou na conversa entra sempre, com a data dele.
+2. **A tela no design system do produto,** em `w-ds`: o CSS do design system
+   num `<template data-ds>` da página e a tela montada com os componentes dele,
+   com os dados do caso. É o padrão de toda proposta, porque proposta não tem
+   print. Procure o design system antes de desistir dele: os componentes e os
+   tokens no repositório do produto, o design system instalado no canvas de
+   Design ou publicado no Claude (`Artifact list` com `type: "Design System"`).
+3. **Remontada em wireframe,** com os componentes do kit, só quando o produto
+   não tem design system que se ache, ou a parte fala de estrutura e não de
+   aparência. O `state` diz "wireframe" e a resposta do chat diz por quê.
 
 Nas três: o componente inteiro e não um fragmento, uma tela por linha em largura
 de desktop (`d-part desk`), e o estado dito em `w-fig state` (main, dev com o

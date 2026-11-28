@@ -35,10 +35,12 @@ antes da resposta. Estado atual que não foi conferido na fonte não vira quadro
 "Hoje": o quadro mostra a opção pelo nome dela.
 
 Cada quadro é: título, **uma frase** que diz o líder (o status, o nome, a coluna
-que muda) e uma figura de componentes do kit no estado que prova a frase. A tela
-do produto entra remontada em wireframe, lida na fonte; o design system do
-próprio produto só entra quando já está no canvas e a pergunta é sobre a
-aparência real ([O produto de quem pede](../visual/design.md#o-produto-de-quem-pede)). A frase
+que muda) e uma figura de componentes do kit no estado que prova a frase. As telas
+atuais e das opções são do design system real do produto, como manda
+[Decisão](../decisao.md#a-gramática): instale-o no canvas ao lado do HTML
+Didático e monte as telas com os componentes dele; print real, quando há, entra
+como imagem. Wireframe do kit só quando o produto não tem design system que se
+ache ([O produto de quem pede](../visual/design.md#o-produto-de-quem-pede)). A frase
 carrega o líder porque, no celular, a figura pode rolar para o lado.
 
 O motor compõe tudo com o kit: `d-pager` (mapa, anterior, próxima), `d-cover`
@@ -88,8 +90,10 @@ Levantar as decisões, apurar o estado atual e a ordem seguem [Decisão](../deci
 - Só leitura no código e nos dados do produto; nada do produto muda aqui.
 - Copy dos boards passa por `strings-safadas`: frase invariante ou estrutura, nunca
   prosa que só vale para a amostra.
-- O board mostra o produto em wireframe, não a tela real. Quando a decisão é sobre
-  a aparência de uma tela que existe, o print do produto entra com `w-shot`.
+- O motor ainda gera as figuras com o kit; telas no design system do produto
+  entram no board como marcação do produto, com o design system dele instalado
+  no canvas. Fora do canvas, prefira o HTML com uma aba por decisão, que já faz
+  isso com `w-ds`.
 - Canvas feitos com o motor antigo, que montava as figuras com o design system de
   um produto, continuam abrindo com a cópia própria dele; o motor daquela época
   está em `docs/historico/exemplos/decisoes/`, no repositório.

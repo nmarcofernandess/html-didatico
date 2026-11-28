@@ -24,7 +24,7 @@ Cada padrão tem a mesma forma: a regra, o caso que a criou, onde ela é cumprid
 
 | O conteúdo é | A forma é | No kit |
 |---|---|---|
-| Uma tela do produto | A tela real inteira, uma por linha, em largura de desktop, com o estado dito: main, dev com o commit, proposto | `<d-part desk>` com `<w-fig state="…">`; o print real em `w-shot`, ou a tela no design system do produto ([Design](visual/design.md#o-produto-de-quem-pede)) |
+| Uma tela do produto | A tela real inteira, uma por linha, em largura de desktop, com o estado dito: main, dev com o commit, proposto | `<d-part desk>` com `<w-fig state="…">`; o print real em `w-shot`, ou a tela no design system do produto em `w-ds` ([Design](visual/design.md#o-produto-de-quem-pede)) |
 | Uma regra que é transição: um modo, um gesto, antes e depois | Uma peça que o leitor mexe e vê trocar | `<w-states>` |
 | Uma regra que é conta | Uma conta com as entradas do caso, que o leitor altera | `<w-sim>`, com a fórmula copiada da fonte e a fonte no `d-src` |
 | Uma comparação entre opções, modos ou versões | A matriz com todas as situações possíveis, gerada da fonte | `w-matrix` ou tabela de valores curtos, com o `d-src` dizendo o script, o commit e a data |

@@ -5,7 +5,7 @@
 // e é o contrato que uma versão React (Remotion) repete: mesmo nome, mesmas props, mesma saída.
 // d-* monta o documento (capa, parte, abas). w-* desenha o wireframe e o blueprint da figura.
 ;(() => {
-  const VERSAO = '4.5.0'
+  const VERSAO = '4.7.0'
   // Um atributo sem valor chega como true. Como texto, true é vazio: value="" não escreve "true".
   const esc = s => (s === true ? '' : String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]))
   const lista = s => (s && s !== true ? String(s).split('|').map(x => x.trim()).filter(Boolean) : [])
@@ -358,6 +358,16 @@
     props: { src: 'o arquivo do print', alt: 'o que o print mostra', ratio: 'proporção do espaço vazio (padrão 16/10)' },
     ex: '<w-shot alt="Prescrição com o checkbox antes do card"></w-shot>',
     html: p => raiz('div', 'w-shot', p, p.src ? `<img src="${esc(p.src)}" alt="${esc(p.alt ?? '')}" loading="lazy">` : `<span class="shot__falta">${esc(p.alt ? `Print ausente: ${p.alt}` : 'Print ausente')}</span>`, { estilo: p.src ? '' : `--ratio:${esc(p.ratio ?? '16/10')};` }),
+  })
+
+  // A tela no design system real do produto. O CSS do produto mora num <template data-ds="nome"> da página e só
+  // veste o que está dentro da tela: em ligar(), a tela vira uma raiz de sombra, e nem o kit vaza para o produto
+  // nem o produto para o kit. A moldura, a legenda, o estado e a caneta continuam sendo do kit (w-fig por fora).
+  def('w-ds', {
+    grupo: 'Tela', doc: 'A tela no design system real do produto: os componentes dele, com os dados do caso, isolados do kit. O CSS do produto vem num template data-ds com o mesmo nome, na página. Os filhos são a marcação que os componentes do produto geram, ou ficam vazios para um script da página montar os componentes (evento hd:ds). Vai dentro de w-fig, que diz o estado e a fonte.',
+    props: { ds: 'o nome do design system, igual ao data-ds do template com o CSS dele', title: 'o nome da tela, como no produto', w: 'a largura da tela em px, como o produto a desenha (390 no celular); sem w, a da figura' },
+    ex: '<w-ds ds="exemplo" title="Resultado"><p class="x-row"><span>HDL-Colesterol</span><b>38 mg/dL</b><span class="x-chip">Baixo</span></p></w-ds>',
+    html: (p, k) => raiz('div', 'w-ds', p, `${p.title && p.title !== true ? `<p class="ds__bar">${esc(p.title)}</p>` : ''}<div class="ds__screen" data-ds="${esc(p.ds ?? '')}"${p.w && p.w !== true ? ` style="--ds-w:${esc(p.w)}px"` : ''}>${k}</div>`),
   })
 
   // Peças que o leitor mexe. A regra que é transição vira w-states; a que é conta vira w-sim.
@@ -754,8 +764,34 @@
     }
     if (novas) atualizarRespostas()
   }
+  // Telas do produto: o CSS do template do mesmo nome entra na raiz de sombra, com :root, html e body lidos como
+  // a própria tela. A caneta do kit (data-mark) atravessa a fronteira pela variável, que a sombra herda.
+  const paraTela = t => t.replace(/:root\b/g, ':host').replace(/(^|[{},\s])(html|body)(?=[\s{,.:[>])/g, '$1:host')
+  const CANETA = ':host{display:block}.ds-root{min-width:0}[data-mark]{outline:2px solid var(--color-mark);outline-offset:3px;border-radius:4px}'
+  const ligarTelas = () => {
+    for (const tela of document.querySelectorAll('.w-ds > .ds__screen')) {
+      if (tela.dataset.ligado || !tela.attachShadow) continue
+      tela.dataset.ligado = '1'
+      const nome = tela.dataset.ds
+      const sombra = tela.attachShadow({ mode: 'open' })
+      for (const t of document.querySelectorAll('template[data-ds]')) {
+        if (t.dataset.ds !== nome) continue
+        for (const n of [...t.content.cloneNode(true).childNodes]) {
+          if (n.nodeName === 'STYLE') n.textContent = paraTela(n.textContent)
+          sombra.append(n)
+        }
+      }
+      const palco = document.createElement('div')
+      palco.className = 'ds-root'
+      palco.append(...tela.childNodes)
+      sombra.append(Object.assign(document.createElement('style'), { textContent: CANETA }), palco)
+      tela.dsRoot = palco
+      document.dispatchEvent(new CustomEvent('hd:ds', { detail: { id: tela.parentElement.id, ds: nome, root: palco } }))
+    }
+  }
   // Comportamento mínimo depois da montagem: conferência, abas e endereço. Cada peça liga uma vez.
   const ligar = (rolar = false) => {
+    ligarTelas()
     for (const box of document.querySelectorAll('.d-check')) {
       if (box.dataset.ligado) continue
       box.dataset.ligado = '1'

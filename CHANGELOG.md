@@ -1,5 +1,17 @@
 # Changelog
 
+## 4.7.0 — 28/11/2026
+
+A decisão volta a ser decidida na tela do produto. Origem: o board "Ações e dados do item" (26/11), que Marco aprovou como padrão: a tela em dev e cada saída montadas com o design system real do produto, os prints de dev como fonte, as saídas lado a lado na largura do celular, a recomendada marcada com o porquê e a resposta acumulada para copiar. Desde a 4.0 o plugin remontava o produto em wireframe do kit, e o ouro de decisão ensinava isso.
+
+- **Kit, `w-ds`:** a tela no design system do produto. O CSS dele entra uma vez num `<template data-ds="nome">`; cada `w-ds` vira uma raiz de sombra com esse CSS, isolada do kit (nem o kit vaza para o produto, nem o produto para o kit). A moldura, o estado, a caneta e a resposta continuam do kit. Design system que só existe em JavaScript monta pelo evento `hd:ds`.
+- **Decisão:** a tela atual é o print real (`w-shot`) ou a tela no design system do produto; cada opção, a recomendada primeiro, sai no mesmo design system, com os mesmos itens, colunas e textos. Wireframe só quando o produto não tem design system que se ache, dito no chat. Telas de celular lado a lado em `d-cols`, a recomendada com a caneta. Apurar ganhou o passo "ache o design system do produto".
+- **O produto de quem pede** (Design): o design system do produto passa a ser o padrão de toda proposta; onde procurar (repositório, canvas, `Artifact list` de Design System).
+- **Resposta copiável:** a gramática mostra o formato exato do texto copiado: identificador, pergunta completa, rótulo com o código e comentário.
+- **Ouro de decisão** refeito nesse padrão: em dev e as duas saídas montadas com o CSS do design system do produto do exemplo, a recomendada marcada e a resposta com `ref` e `q`.
+- **Check:** o CSS do produto (`template data-ds`) fica fora das regras de token do kit, e a leitura pela figura lê o texto das telas `w-ds`.
+- Limite: o motor de boards do canvas ainda gera as figuras com o kit; no canvas, o design system do produto é instalado ao lado e as telas entram como marcação dele.
+
 ## 4.6.0 — 28/11/2026
 
 O plugin entra só quando o HTML é pedido, e a decisão tem tamanho. Origem: Marco passou a pedir aos chats que eliminassem qualquer coisa parecida com HTML didático, e mandou como exemplo uma "Revisão de registros · decisões de interface" (945 KB, 8 abas, 49 figuras, 2.500 palavras de prosa, tabela de strings, nomes de componente no texto).

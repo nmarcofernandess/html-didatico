@@ -33,7 +33,8 @@ try {
 // ───────────────────────── leitura estática: CSS e texto ─────────────────────────
 
 const html = readFileSync(file, 'utf8')
-const css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(m => m[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g, '')
+// O CSS do produto (<template data-ds>, que veste só a tela w-ds) é do produto: os tokens e a escala do kit não valem nele.
+const css = [...html.replace(/<template data-ds[\s\S]*?<\/template>/gi, '').matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map(m => m[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g, '')
 
 // Bloco de tokens: :root. Ali os literais são permitidos; fora dali, não.
 const semTokens = css.replace(/([^{}]+)\{([^{}]*)\}/g, (regra, seletor) => /^\s*:root\b/.test(seletor) ? '' : regra)
@@ -187,7 +188,8 @@ for (const { w, tema, chave } of passadas) {
       const textos = comTexto.filter(el => f.contains(el) && !el.closest('figcaption, .fig__state'))
       f.setAttribute('data-check-fig', i + 1)
       const proprioDe = el => [...el.childNodes].filter(c => c.nodeType === 3).map(c => c.textContent.trim()).join(' ').replace(/\s+/g, ' ').trim()
-      const leitura = textos.map(proprioDe).filter(Boolean)
+      // A tela no design system do produto (w-ds) mora numa raiz de sombra: o texto dela também é o que a figura diz.
+      const leitura = [...textos.map(proprioDe), ...[...f.querySelectorAll('.ds__screen')].map(t => (t.dsRoot?.innerText ?? '').replace(/\s+/g, ' ').trim())].filter(Boolean)
       const tituloDaParte = f.closest('section, .tabs__panel')?.querySelector('h2, h3')?.textContent.trim() ?? ''
       const palavras = textos.reduce((n, el) => n + [...el.childNodes].filter(c => c.nodeType === 3).map(c => c.textContent.trim()).join(' ').split(/\s+/).filter(w => w.replace(/[^\p{L}\p{N}]/gu, '').length > 1).length, 0)
       const cortado = [], vaza = []

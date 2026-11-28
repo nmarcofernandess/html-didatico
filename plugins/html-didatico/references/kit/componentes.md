@@ -415,6 +415,18 @@ Um print real da tela, numa moldura. Sem src, o espaço hachurado diz que o prin
 <w-shot alt="Prescrição com o checkbox antes do card"></w-shot>
 ```
 
+### `<w-ds>`
+
+A tela no design system real do produto: os componentes dele, com os dados do caso, isolados do kit. O CSS do produto vem num template data-ds com o mesmo nome, na página. Os filhos são a marcação que os componentes do produto geram, ou ficam vazios para um script da página montar os componentes (evento hd:ds). Vai dentro de w-fig, que diz o estado e a fonte.
+
+- `ds`: o nome do design system, igual ao data-ds do template com o CSS dele
+- `title`: o nome da tela, como no produto
+- `w`: a largura da tela em px, como o produto a desenha (390 no celular); sem w, a da figura
+
+```html
+<w-ds ds="exemplo" title="Resultado"><p class="x-row"><span>HDL-Colesterol</span><b>38 mg/dL</b><span class="x-chip">Baixo</span></p></w-ds>
+```
+
 ### `<w-states>`
 
 Uma transição que o leitor mexe: um botão por estado e, embaixo, a cena daquele estado. Filhos: w-state.
