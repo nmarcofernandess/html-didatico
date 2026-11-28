@@ -1,6 +1,6 @@
 ---
 name: explicar
-description: "Entrada direta, para quando pedem uma explicação em texto: 'me explica', 'o que isso quer dizer', simplificar um relatório ou um resumo (TL;DR), sem pedir para ver nem pedir arquivo. Reconstrói significado, causas e consequências a partir das fontes e responde no chat ou no meio pedido."
+description: "Só quando invocam esta skill pelo nome (html-didatico:explicar). Reconstrói significado, causas e consequências a partir das fontes, em texto no chat. 'Me explica', 'o que isso quer dizer' ou um TL;DR comuns se respondem direto, sem esta skill."
 ---
 
 # Explicar
@@ -21,3 +21,8 @@ description: "Entrada direta, para quando pedem uma explicação em texto: 'me e
 Se o significado já está resolvido e o pedido é só gramática e ritmo, use
 diretamente o guia interno de escrita. Se pedirem para ver, a forma sai do
 [roteamento](../../references/roteamento.md), com o playbook dela.
+
+Toda entrega cumpre os [Padrões](../../references/padroes.md): a forma segue o
+conteúdo, a abertura situa quem não viu a conversa e a página em HTML só sai
+depois de vista, com o [check](../../scripts/check.mjs) rodado. Entregue, avalie
+o [Acervo](../../references/acervo.md).

@@ -7,7 +7,9 @@ diretas. Recursos compartilhados e playbooks ficam em
 Cada regra tem um owner; carregue receitas e referências conforme a tarefa.
 O núcleo comum (`references/nucleo.md`) é o primeiro passo de toda entrada; a
 escolha da forma mora em `references/roteamento.md` e a gramática de decisão,
-em `references/decisao.md`.
+em `references/decisao.md`. Regra que atravessa todas as formas mora em
+`references/padroes.md`, com o caso que a criou, onde o kit a cumpre e o que o
+check reprova; uma regra nova desse tipo entra lá, não repetida em cada skill.
 
 O manifesto portátil `plugin.json`, os três manifestos de compatibilidade
 (`.claude-plugin`, `.codex-plugin`, `.cursor-plugin`) e os três marketplaces da
@@ -19,6 +21,12 @@ valide o pacote, faça a tag `vX.Y.Z` e publique a release. Depois atualize a
 instalação local pelo fluxo suportado e confira separadamente versão efetiva,
 origem e skills de cada host disponível. Não edite caches nem declare que uma
 sessão aberta recarregou o catálogo sem observação. Relate hosts indisponíveis.
+
+O acervo de candidatas fica em `acervo/`, na raiz, fora do pacote: as skills
+registram ali, por commit direto na branch `acervo`, uma forma de explicar que
+funcionou (`references/acervo.md`). Mudança só em `acervo/` não é atualização do
+plugin: não pede versão, CHANGELOG nem release. Canonizar uma candidata é, e segue
+o ciclo normal. O pacote nunca lê nem empacota `acervo/`.
 
 Exemplos históricos ficam em `docs/historico/exemplos/`, fora do pacote do
 plugin, para não ensinarem estilo obsoleto. Preserve seus bytes; não os reescreva

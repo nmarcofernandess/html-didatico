@@ -1,28 +1,30 @@
 # HTML Didático
 
 Plugin portátil para pôr um assunto na mesa: mostrar, ensinar, decidir, montar,
-provar e explicar. Você diz o que precisa e a entrada automática escolhe a
-forma; seis entradas diretas servem a quem quer nomeá-la. Funciona em Codex,
+provar e explicar, quando você pede um HTML. Pedido o HTML, a entrada
+automática escolhe a forma; seis entradas diretas servem a quem quer nomeá-la.
+Pergunta comum de conversa se responde no chat, sem o plugin. Funciona em Codex,
 Claude Code e Cursor, conforme o suporte do host.
 
 ## Peça, ou escolha pela pergunta
 
 | Nome no seletor | ID da skill | A pergunta que ela atende | O que sai |
 |---|---|---|---|
-| **HTML Didático** | [html-didatico](plugins/html-didatico/skills/html-didatico/SKILL.md) | Qualquer uma, sem dizer o formato | A entrada automática lê o pedido e a conversa, inclusive o que já foi decidido nela, escolhe uma das formas abaixo e monta. |
-| **Cartão** | [cartao](plugins/html-didatico/skills/cartao/SKILL.md) | "Me mostra" | Uma dúvida da conversa em uma página: a pergunta, o caso em uma linha e até três telas do produto. |
-| **Aula** | [aula](plugins/html-didatico/skills/aula/SKILL.md) | "Me ensina" | Um assunto inteiro: explicação, passo a passo, mural, narrativa de sistema ou aula em quadros, com Na tela, Dúvidas, Leis e Roadmap quando o pedido pede. |
-| **Decidir** | [decidir](plugins/html-didatico/skills/decidir/SKILL.md) | "Estou entre A e B" | As opções lado a lado no mesmo caso, a recomendada e "Responda no chat". No canvas de Design do Claude, um board por decisão, com os componentes do kit; fora dele, um HTML com uma aba por decisão; maquete quando a pergunta é de layout. |
-| **Montagem** | [montagem](plugins/html-didatico/skills/montagem/SKILL.md) | "Como isso se monta" | A composição dos primitivos às features e consumidores: árvore, children, slots, types, props e contratos. |
-| **Prova** | [prova](plugins/html-didatico/skills/prova/SKILL.md) | "Funciona mesmo?" | Evidências e resultados, respeitando o renderer oficial quando existir. |
-| **Explicar** | [explicar](plugins/html-didatico/skills/explicar/SKILL.md) | "Me explica" | Texto no chat, sem arquivo: significado, causas e consequências. |
+| **HTML Didático** | [html-didatico](plugins/html-didatico/skills/html-didatico/SKILL.md) | "Faz um HTML didático disso" | Só quando o HTML é pedido. Lê o pedido e a conversa, inclusive o que já foi decidido nela, escolhe uma das formas abaixo e monta. |
+| **Cartão** | [cartao](plugins/html-didatico/skills/cartao/SKILL.md) | "Faz um cartão disso" | Uma dúvida da conversa em uma página: a pergunta, o caso em uma linha e até três telas do produto. |
+| **Aula** | [aula](plugins/html-didatico/skills/aula/SKILL.md) | "Faz uma aula disso" | Um assunto inteiro: explicação, passo a passo, mural, narrativa de sistema ou aula em quadros, com Na tela, Dúvidas, Leis e Roadmap quando o pedido pede. |
+| **Decidir** | [decidir](plugins/html-didatico/skills/decidir/SKILL.md) | "Põe essas decisões em HTML" | As opções lado a lado no mesmo caso, a recomendada e "Responda no chat". No canvas de Design do Claude, um board por decisão, com os componentes do kit; fora dele, um HTML com uma aba por decisão; maquete quando a pergunta é de layout. |
+| **Montagem** | [montagem](plugins/html-didatico/skills/montagem/SKILL.md) | "Faz a montagem desses componentes" | A composição dos primitivos às features e consumidores: árvore, children, slots, types, props e contratos. |
+| **Prova** | [prova](plugins/html-didatico/skills/prova/SKILL.md) | "Faz a prova disso" | Evidências e resultados, respeitando o renderer oficial quando existir. |
+| **Explicar** | [explicar](plugins/html-didatico/skills/explicar/SKILL.md) | Invocada pelo nome | Texto no chat, sem arquivo: significado, causas e consequências. |
 
 As sete passam pelo mesmo [núcleo](plugins/html-didatico/references/nucleo.md):
 entender o assunto na fonte, achar o nó, reler cada fato, e entregar dizendo o
 que foi visto rodando, o que foi lido e a objeção mais forte.
 
-O pedido que não nomeia a forma ("me mostra", "me ensina", "faz um HTML
-didático disso") entra pela automática. As diretas atendem quem nomeia a forma
+O plugin só entra quando o HTML é pedido. "Me mostra", "me explica", "como
+funciona" ou "decide comigo", sem pedir HTML, se respondem no chat. Pedido o
+HTML sem a forma ("faz um HTML didático disso"), entra a automática. As diretas atendem quem nomeia a forma
 ou invoca a skill; aí a escolha de quem pede governa.
 
 O ciclo: um cartão que virou assunto pede uma aula; uma aula que abriu uma

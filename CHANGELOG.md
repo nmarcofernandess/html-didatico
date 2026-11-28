@@ -1,5 +1,86 @@
 # Changelog
 
+## 4.6.0 — 28/11/2026
+
+O plugin entra só quando o HTML é pedido, e a decisão tem tamanho. Origem: Marco passou a pedir aos chats que eliminassem qualquer coisa parecida com HTML didático, e mandou como exemplo uma "Revisão de registros · decisões de interface" (945 KB, 8 abas, 49 figuras, 2.500 palavras de prosa, tabela de strings, nomes de componente no texto).
+
+O diagnóstico, com evidência:
+
+- **Disparava em qualquer conversa.** As descrições das skills listavam como gatilho frases comuns ("me mostra", "me explica", "o que isso quer dizer", "organiza isso pra mim", "decide comigo", "como funciona", revisão de spec, rodar testes) e o roteamento mandava "me mostra" virar Cartão "mesmo sem a palavra HTML". Com um agente que invoca toda skill que casa com o pedido, uma pergunta qualquer virava documento.
+- **O que está instalado é a 4.0.1.** O exemplo não tem `d-origin` nem `d-answer`, obrigatórios desde a 4.1 e a 4.2. Rodado no check da 4.0.1, passa com zero falhas; no check da 4.5.0, reprova em quatro pontos. As correções de 4.1 a 4.5 ficaram em PRs empilhados e não chegaram a quem usa, e o ouro de decisão que Marco tinha reprovado continuava sendo o molde.
+- **Nem o check da 4.5.0 media tamanho.** Corrigidas as quatro falhas, a mesma página ainda sairia com 9 e 10 figuras numa aba e 222 palavras de prosa por decisão.
+
+- **Gatilho:** as sete descrições passam a exigir o pedido de HTML ou o nome da forma; cada uma diz o que fica no chat. `explicar` só entra invocada pelo nome. Roteamento e READMEs acompanham. Sem `disable-model-invocation`: as skills continuam visíveis.
+- **Decisão, `## O tamanho`:** até quatro figuras (hoje e uma por opção), até 120 palavras de prosa fora das figuras e da resposta, nenhum nome de código no texto, fila longa vira abas curtas. Print de produto entra inteiro e legível.
+- **Check:** reprova decisão com mais de quatro figuras, com mais de 120 palavras de prosa e com dois ou mais `<code>` no texto. Os seis exemplos-ouro passam sem falha; o exemplo de Marco reprova em sete pontos.
+- Limites: o ganho só aparece depois do merge e da atualização da instalação local. O volume de regras (cerca de 32 mil palavras) não foi cortado nesta versão.
+
+## 4.5.0 — 27/11/2026
+
+Os exemplos-ouro sobem ao nível das referências aprovadas. Origem: Marco reprovou o ouro "Números no DietFlow" ao lado da aula de Exames e das outras referências; as versões anteriores mudaram regras e check, mas os ouros, que são o que os agentes copiam, continuavam os antigos. O que as referências têm e o ouro não tinha: um desenho próprio para cada conceito, a resposta em uma linha, a figura em largura total, a regra que fica, hierarquia editorial, quatro cores de papel constantes e a decisão contada em três telas inteiras.
+
+- **Kit, linguagem nova:** título e numerais em Instrument Serif (embutida em `fontes.css`, licença OFL ao lado), rótulos em mono, papel quente, figura em cartão de papel quadriculado com a legenda em plaqueta ("Fig. N —") e o estado na plaqueta de baixo. O tema escuro acompanha.
+- **`<d-part answer rule n>`:** o quadro de aula, com numeral vazado, pergunta, resposta em uma linha (`**negrito**` no trecho que decide), figura em largura total e a regra em itálico.
+- **Desenho do conceito, 17 peças novas no grupo Esquema:** `w-card` e `w-slot` (ficha de registro), `w-fork` e `w-entry` (um para muitos), `w-ruler` (o valor na régua), `w-plate` (o nome e o que foge do padrão), `w-pills`, `w-zone` e `w-it` (categorias e o que cai nelas), `w-quad`, `w-stairs` e `w-step`, `w-algo` e `w-ask` (a regra em perguntas), `w-tag`, `w-bar`; `w-stack` empilha peças numa coluna. `role` (1, 2, 3, 0) dá a cor do papel.
+- **`<d-answer>`:** as opções viram cartões A, B, C, com "Recomendo" na recomendada; a cópia para o chat não muda.
+- **Exemplos-ouro:** `aula` é agora o modelo completo, feito com o conteúdo da aula de Exames: Aula em 11 quadros, Na tela, Dúvidas, Leis e Roadmap. `decidir` é a decisão do Lipidograma em três telas inteiras. `prova` e `montagem` passam a quadros com resposta em uma linha e figura em largura total; a prova perde os vazios hachurados. `explicacao` e `passo-a-passo` saem: derivam da aula.
+- **Check:** tabela dentro de janela (`w-win`) é tela do produto, não "figura-tabela"; desenho de conceito tem teto próprio de palavras (130); as abas Leis, Decretos e Roadmap são registro (código de lei vale ali, e elas ficam fora da medida de leitura corrida); o aviso de caixa-alta sai, porque o rótulo em mono é do desenho e o tamanho mínimo já é conferido.
+- Limites: o design system no Claude e o `bundle.css` dos canvas só ganham a linguagem nova depois de regerados (`docs/MANUTENCAO.md`). O cartão e a maquete mantêm o conteúdo e ganham só o chassi novo. A folha de peças tem dois avisos aceitos (densidade do catálogo e uma caixa apertada no exemplo do garfo).
+
+## 4.4.0 — 27/11/2026
+
+A forma segue o conteúdo, e a página é vista antes de sair. Origem: o relato de campo de uma semana de uso (21 a 27/11) em regras de energia do DietFlow e as 23 anotações de Marco na aula de testes. O que falhou: todas as seções no par texto e figura, telas em fragmento sem dizer o estado, transição descrita em texto, decisão com um caso só, controle que trocava de aba, tema escuro quebrado, pergunta científica tratada como cardápio. O que destravou: matriz de todas as situações gerada do motor, a peça para mexer, recortes do documento real em três estados, versões de um botão lado a lado.
+
+- **Três padrões novos em `references/padroes.md`,** que agora abre com o índice dos nove:
+  - **A forma segue o conteúdo:** tela real inteira, uma por linha, com o estado dito; regra que é transição ou conta vira peça que o leitor mexe; comparação vira matriz gerada da fonte, nunca um caso só nem número digitado; a menor forma que responde; abas quando separam trabalhos diferentes do leitor (resolve "abas reprovadas" contra "abas que funcionaram").
+  - **Três segundos:** a página responde à pergunta com o que foi lido no sistema; toda frase tem objeto concreto; estado vem com a consequência; o desenho não é repetido em texto; nada de "leia em outro lugar"; corte de 30% a 40% da prosa.
+  - **Página vista antes da entrega:** o check deixa de ser opcional em entrega HTML.
+- **Kit:** tema escuro nos tokens (pelo sistema e por `data-theme`); `<w-states>` (transição que o leitor mexe) e `<w-sim>` com `<w-knob>` e `<w-out>` (conta que o leitor mexe); `state` em `<w-fig>` (main, dev com o commit, proposto, wireframe); `desk` em `<d-part>` (figura em largura de desktop); `study` em `<d-answer>`.
+- **Check:** roda também no tema escuro e reprova contraste abaixo do mínimo nele; abre uma página e clica cada controle, reprovando o que troca a aba aberta, a aba que não abre o painel, o estado que não aparece e a conta com erro; reprova estudo sem fonte. Avisa tela de produto sem estado numa decisão, print de produto espremido, aula com todas as partes no par texto e figura, matriz de comparação sem fonte e link para ler em outro lugar. Grava o screenshot do tema escuro.
+- **Decisão:** antes de desenhar opções, classificar a pergunta em já respondida, técnica ou científica; a científica vira estudo, com aceitar ou contestar, sem recomendada. Regra que vale para muitas situações se decide na matriz inteira.
+- **Design:** a tela de produto entra, em ordem de preferência, como print real, no design system do produto ou remontada em wireframe, sempre inteira e com o estado.
+- **Aula:** o quadro tem a forma que o conteúdo pede; Na tela é limpa e usa as peças que se mexem; pesquisa e lista de regras antes da página em assunto grande; cinco linhas novas em "O que não passa".
+- **Corte:** o parágrafo de fecho repetido nas sete skills vira uma linha que aponta para Padrões; "verificar é opcional" sai de três lugares.
+- Limites: o design system no Claude e o `bundle.css` dos canvas só ganham o tema escuro e as peças novas depois de regerados (`docs/MANUTENCAO.md`). O par de regras "número gerado da fonte" e "frase com objeto concreto" é leitura: o check não mede.
+
+## 4.3.0 — 27/11/2026
+
+Figura desenha, tabela ordena. Pedido de Marco: a segunda versão da aula de testes do DietFlow, refeita por outro agente com o plugin 4.0.1, abriu sem origem, trocou as figuras por tabelas de frases, respondeu "Sim." a "O que o DietFlow verifica?" e usou Full, E2E, FlowUI, focal e "Full elegível" sem definir nenhum. O check da época isentava tabela da conta de palavras por figura e contava tabela como figura: a aula passou com zero falhas e zero avisos.
+
+- **Padrão novo em `references/padroes.md`, "Figura desenha, tabela ordena":** a pergunta se responde com desenho de componentes; tabela é ficha de valores curtos; cada aba tem um desenho; as desenhadas são maioria. Traz o mapa de qual componente substitui cada tabela de frases.
+- **Check:** reprova tabela com três células ou mais acima de 15 palavras, aba sem figura desenhada (fora de Leis e Roadmap), documento com mais figuras-tabela que desenhadas, parte de pergunta aberta respondida com "Sim." ou "Não.", e quatro ou mais termos internos (siglas e códigos) fora dos `li term` da origem. Avisa de um a três termos sem definição e célula isolada longa. O glossário da origem sai da conta de 80 palavras. A aula do agente, rodada no check novo, sai com cinco falhas; todos os exemplos-ouro passam.
+- **Playbook Aula:** seção "Aula de verificação", com a figura de cada pergunta sobre testes, provas e integração (régua de alcance em `w-layers`, cobertura da suíte em `w-box`, triagem em `w-matrix`, alinhamento das provas em `w-matrix`), e três linhas novas em "O que não passa".
+- **Núcleo:** documentação não autoriza commit em PR do projeto sem pedido explícito; quem pede para ver a calibragem antes recebe as três linhas e a montagem espera.
+- **Kit:** `w-matrix` com coluna `who` deixa as células quadradas e vira matriz de casos, com uma palavra por célula e quebra no celular; o `sub` de uma `w-layer` marcada passa no contraste.
+- **Acervo:** a aula refeita (testes da revisão de registros do DietFlow) entra como candidata a referência de aula de verificação.
+
+## 4.2.0 — 27/11/2026
+
+Abertura ancorada, calibragem e acervo. Pedido de Marco: uma aula sobre os testes do DietFlow abriu no meio da conversa ("Do erro ao merge", "O último Full parou no lint"), com jargão sem origem; lida um mês depois, não dizia de que se tratava. O conserto também não era começar por "o que é um teste", porque o tema era outro: dá para rodar os testes do módulo com a feature em construção sem afrouxar teste e sem regredir a feature?
+
+- **Quatro padrões novos em `references/padroes.md`,** cada um com o caso dos testes do DietFlow:
+  - **Abertura ancorada:** toda entrega abre pela origem (onde estamos, a pergunta real, o que se pede de quem lê), na altura do assunto. Inclui o teste do estranho, título objetivo sem slogan e termo interno definido na primeira aparição.
+  - **Calibrar antes de montar:** altura, profundidade (padrão: o que um dev olha para verificar o trabalho, sem entrar em código) e distância (a lista de temas que dão o assunto por elucidado), escritas antes de montar e conferidas no fim.
+  - **Escopo transversal:** recorte de um conjunto abre com o todo e o recorte destacado com `mark`, e só então ganha profundidade.
+  - **Produto durável:** o estado leva data e revisão; a forma de explicar não depende da conversa.
+- **Núcleo:** seção nova "Calibrar", entre o nó e a montagem. "Antes de entregar" ganha o teste do estranho com a lista da distância, e o acervo.
+- **`<d-origin>`,** componente novo, logo abaixo da capa: `where`, `q`, `ask` e um `li term` por termo interno. Entra em todos os exemplos-ouro menos o cartão (lá a capa já é a origem), no starter e no mapa dos boards (`MAPA.onde` e `MAPA.pergunta`, agora obrigatórios no motor).
+- **Títulos dos exemplos-ouro:** a maquete deixa "O 5,5 aparece. A linha não mente." por "Glicose em mmol/L no card da Evolução", e a montagem deixa "Das peças à tela" por "Como um grupo de exames se monta".
+- **Check:** reprova documento sem `<d-origin>` (cartão e boards de uma série ficam de fora), origem depois da primeira parte, origem sem `where` ou `q` e capa sem data. Avisa origem com mais de 80 palavras. A origem não conta na densidade de prosa por tela.
+- **Acervo de candidatas:** `references/acervo.md` diz quando uma entrega registra uma forma excepcional de explicar, o que escreve e para onde vai: `acervo/candidatos/` na raiz do repositório, por commit direto na branch `acervo`, fora do pacote e sem release. Sem escrita no repositório, a candidata sai num bloco no fim da resposta. Toda skill termina perguntando se houve uma. O `AGENTS.md` e o validador garantem que `acervo/` nunca entra no pacote.
+- Limites: o design system no Claude e o `bundle.css` dos canvas só vestem `d-origin` depois de regerados (`docs/MANUTENCAO.md`). Boards já gerados com o motor antigo precisam de `MAPA.onde` e `MAPA.pergunta` para gerar de novo.
+
+## 4.1.0 — 26/11/2026
+
+Resposta copiável leva a origem. Pedido de Marco: uma página de decisões copiava só o código de cada opção, um por linha ("pode deploy DEV", "dias segunda"); quem recebeu não sabia a que pergunta cada linha respondia, e o autor teve de reformatar à mão.
+
+- **`references/padroes.md`,** arquivo novo, dono das regras que atravessam todas as formas: cada padrão traz a regra, o caso que a criou, onde o kit a cumpre e o que o check reprova. O Núcleo, Decisão, os playbooks Aula e Maquete, os boards e as skills Decidir e Aula apontam para ele; o `AGENTS.md` diz que regra transversal nova entra lá.
+- **Primeiro padrão, "Resposta copiável leva a origem":** cada resposta copiada é um bloco autossuficiente, `<identificador> · <pergunta completa>`, `Resposta: <rótulo> [<código>]` e `Comentário: <texto>` quando houver; item só com comentário sai com "nenhuma opção marcada"; blocos separados por linha em branco; a prévia mostra exatamente o texto copiado.
+- **`<d-answer>` e `<d-answers>`,** componentes novos. `d-answer` é a "Sua resposta" de uma decisão: as opções (`li` com `code`, `label` e `rec`), o chip Recomendada, "Responda no chat", um comentário, a prévia e o botão que copia o bloco. `d-answers` junta todas as respostas da página num texto só. O formato sai de uma função única do kit (`HD.bloco`). O identificador e a pergunta vêm da página quando não vêm por prop. A cópia tenta a API do navegador e cai para a cópia por seleção; se as duas falham, seleciona a prévia.
+- **Exemplos-ouro e boards:** decidir, a tab Dúvidas da aula e a pergunta da maquete respondem com `d-answer`; decidir e aula fecham com `d-answers`. O motor dos boards gera `d-answer`; no canvas, sem script, a resposta mostra a tabela e os códigos.
+- **Check:** reprova dúvida (`duvida-N`) sem `<d-answer>`, opção sem `code` ou `label` e botão de copiar escrito à mão fora do kit.
+- Limites: o design system no Claude e a cópia do `bundle.css` nos canvas só mostram `d-answer` vestido depois de regerados e publicados (`docs/MANUTENCAO.md`).
+
 ## 4.0.1 — 24/11/2026
 
 O plugin deixa de trazer instrução de um produto só. Pedido de Marco: canvas e design system do DietFlow são muita coisa para um plugin, envelhecem e não servem a outros propósitos; o fluxo próprio do DietFlow fica no ambiente dele.

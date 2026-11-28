@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "html-didatico",
-  "version": "4.0.1",
-  "description": "Você pede e a entrada automática escolhe a forma. Seis entradas diretas, pela pergunta: Cartão, Aula, Decidir, Montagem, Prova e Explicar.",
+  "version": "4.6.0",
+  "description": "HTML didático quando você pede um HTML. Sete entradas, todas pelo nome: HTML Didático escolhe a forma; Cartão, Aula, Decidir, Montagem e Prova montam a forma pedida; Explicar responde em texto.",
   "author": {
     "name": "Marco Antonio",
     "url": "https://github.com/nmarcofernandess"
@@ -22,7 +22,7 @@
       "interface": {
         "displayName": "HTML Didático",
         "shortDescription": "HTML e explicações claras",
-        "longDescription": "Você diz o que precisa e a entrada automática, HTML Didático, escolhe a forma. Seis entradas diretas, pela pergunta: Cartão (me mostra), Aula (me ensina), Decidir (estou entre A e B), Montagem (como isso se monta), Prova (funciona mesmo?) e Explicar (me explica, em texto). Todas passam pelo mesmo núcleo: entender na fonte, achar o nó e reler cada fato.",
+        "longDescription": "Entra só quando você pede um HTML, pelo nome ou pela forma: HTML Didático escolhe a forma; Cartão, Aula, Decidir, Montagem e Prova montam a forma pedida; Explicar responde em texto quando invocada. Pergunta comum de conversa se responde no chat, sem o plugin. Todas passam pelo mesmo núcleo: entender na fonte, achar o nó e reler cada fato.",
         "developerName": "Marco Antonio",
         "category": "Productivity",
         "capabilities": [],

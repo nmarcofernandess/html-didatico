@@ -1,6 +1,6 @@
 ---
 name: cartao
-description: "Entrada direta, para quando pedem um cartão pelo nome ou invocam esta skill. Responde a uma dúvida da conversa em uma página de HTML: a pergunta, o caso em uma linha e até três telas do produto em que a resposta se vê. É a forma do 'me mostra' e do 'não entendi, quero ver'; o pedido que não nomeia a forma entra por html-didatico."
+description: "Só quando pedem um cartão de HTML didático pelo nome ou invocam esta skill. Uma página de HTML: a pergunta, o caso em uma linha e até três telas do produto em que a resposta se vê. 'Me mostra' ou 'não entendi' sem pedir HTML se responde no chat."
 ---
 
 # Cartão
@@ -23,3 +23,8 @@ Uma dúvida, uma página. O cartão é curto porque o entendimento está pronto.
 Chamado pelo nome, o cartão governa. Se o conteúdo pede mais de três telas ou
 dois casos, diga isso na entrega e proponha a Aula; uma escolha aberta é de
 Decidir. Veja o [roteamento](../../references/roteamento.md).
+
+Toda entrega cumpre os [Padrões](../../references/padroes.md): a forma segue o
+conteúdo, a abertura situa quem não viu a conversa e a página em HTML só sai
+depois de vista, com o [check](../../scripts/check.mjs) rodado. Entregue, avalie
+o [Acervo](../../references/acervo.md).
