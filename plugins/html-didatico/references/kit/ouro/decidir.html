@@ -1339,8 +1339,8 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
      O DS entra por script: montar.mjs --ds <pasta do DS> embute tokens, CSS, React 18 e o bundle (aqui, o DS de
      exemplo em decidir.ds/; no seu documento, o do produto de quem pede). A IA escreve só o componente e as props,
      depois de ler a página de cada componente que usa. A tela de hoje é o componente com os dados do caso; cada saída
-     parte dela (de), traz só o que muda (props no JSON, CSS num <style>) e marca a mudança (muda). Saída igual à de
-     hoje é erro: quem pede ver, pede mudança. A moldura, o estado, a caneta e a resposta são do kit. -->
+     parte dela (de), traz só o que muda (props no JSON, CSS num <style>) e marca a mudança (muda). A moldura, o
+     estado, a caneta e a resposta são do kit. -->
 <d-doc>
 
   <d-cover kind="Decidir" subject="DietFlow · Exames" date="10/11/2026" lead="Uma decisão aberta no cadastro de exames: **o que o Lipidograma é**. O mesmo HDL de 38 mg/dL, em dev e nas duas saídas, nas telas do produto.">O Lipidograma no pedido</d-cover>
@@ -1786,10 +1786,10 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   // A tela no design system real do produto. O CSS do produto mora num <template data-ds="nome"> da página e só
   // veste o que está dentro da tela: em ligar(), a tela vira uma raiz de sombra, e nem o kit vaza para o produto
   // nem o produto para o kit. Com componente, quem desenha é o bundle do produto (montar.mjs --ds): a tela de hoje é
-  // o componente com as props do caso; cada opção parte dela (de) e muda props ou CSS, com a mudança marcada (muda).
+  // o componente com as props do caso; uma variação parte de outra tela (de) e traz só o que muda, marcado (muda).
   def('w-ds', {
-    grupo: 'Tela', doc: 'A tela no design system real do produto, isolada do kit. O DS entra uma vez por montar.mjs --ds (template data-ds). Com componente, o bundle do produto desenha a tela com as props de um <script type="application/json"> filho; sem componente, os filhos são a marcação do produto (DS só com CSS). Opção: de aponta a tela de hoje, o JSON e um <style> filho trazem só o que muda, e muda marca na tela o que mudou; opção igual à base é erro. Vai dentro de w-fig, que diz o estado.',
-    props: { ds: 'o nome do design system, igual ao data-ds do template', title: 'o nome da tela, como no produto', w: 'a largura da tela em px (390 no celular); sem w, a da figura', componente: 'o componente do bundle que desenha a tela (leia o README dele antes das props)', de: 'numa opção, o id da w-ds de hoje de onde ela parte', muda: 'numa opção, os seletores do que mudou, marcados pela caneta' },
+    grupo: 'Tela', doc: 'A tela no design system real do produto, isolada do kit. O DS entra uma vez por montar.mjs --ds (template data-ds). Com componente, o bundle do produto desenha a tela com as props de um <script type="application/json"> filho; sem componente, os filhos são a marcação do produto (DS só com CSS). Variação: de aponta outra w-ds e o JSON e um <style> filho trazem só o que muda; muda marca na tela o que mudou. Vai dentro de w-fig, que diz o estado.',
+    props: { ds: 'o nome do design system, igual ao data-ds do template', title: 'o nome da tela, como no produto', w: 'a largura da tela em px (390 no celular); sem w, a da figura', componente: 'o componente do bundle que desenha a tela (leia o README dele antes das props)', de: 'o id de outra w-ds de onde esta parte (as props se fundem)', muda: 'os seletores do que mudou, marcados pela caneta' },
     ex: '<w-ds ds="exemplo" title="Resultado"><p class="x-row"><span>HDL-Colesterol</span><b>38 mg/dL</b><span class="x-chip">Baixo</span></p></w-ds>',
     html: (p, k) => {
       const d = ['componente', 'de', 'muda'].filter(n => p[n] && p[n] !== true).map(n => ` data-${n}="${esc(p[n])}"`).join('')
@@ -2234,19 +2234,11 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     if (!t) return erro('falta o design system: monte com montar.mjs --ds <pasta do DS>')
     if (!R || !D || !Comp) return erro(`o bundle de ${ns || tela.dataset.ds} não tem ${nome}: confira o nome no README do componente`)
     const props = base ? fundir(propsDa(base) ?? {}, proprias ?? {}) : (proprias ?? {})
-    if (base) {
-      if (!tela.dataset.muda) return erro('opção sem muda: diga quais elementos mudaram contra a tela de hoje')
-      if (!estilos.length && JSON.stringify(props) === JSON.stringify(propsDa(base) ?? {})) return erro('opção idêntica à tela de hoje: quem pede ver pede mudança; mude props, CSS ou estrutura')
-    }
     try {
       const r = D.createRoot(palco)
       D.flushSync(() => r.render(R.createElement(Comp, elementos(props, R, window[ns]))))
     } catch (e) { return erro(`${nome} falhou ao montar: ${e.message}`) }
-    if (base) {
-      const marcados = palco.querySelectorAll(tela.dataset.muda)
-      if (!marcados.length) return erro(`muda="${tela.dataset.muda}" não acha nada na tela`)
-      for (const el of marcados) el.setAttribute('data-mark', '')
-    }
+    if (tela.dataset.muda) for (const el of palco.querySelectorAll(tela.dataset.muda)) el.setAttribute('data-mark', '')
   }
   const ligarTelas = () => {
     for (const tela of document.querySelectorAll('.w-ds > .ds__screen')) {
@@ -2269,9 +2261,6 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
       const barra = tela.parentElement.querySelector(':scope > .ds__bar')
       if (t?.dataset.ref && barra) barra.append(Object.assign(document.createElement('span'), { className: 'ds__ref', textContent: `design system · ${t.dataset.ref}` }))
       desenhar(tela, sombra, palco, t)
-      if (tela.dataset.componente && !t?.dataset.ref && !tela.dataset.dsErro) {
-        tela.dataset.dsErro = 'o design system não diz de qual commit é: monte com montar.mjs --ds (lê o ref do tokens.json) ou --ds-ref'
-      }
       document.dispatchEvent(new CustomEvent('hd:ds', { detail: { id: tela.parentElement.id, ds: nome, root: palco } }))
     }
   }

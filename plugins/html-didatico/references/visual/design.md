@@ -63,14 +63,13 @@ O plugin não traz o design system de nenhum produto; ele é base, não regra. A
 a pasta do DS onde você está: os arquivos do DS publicado no Claude (salve-os com
 `Artifact read`), o build do repositório do produto ou o DS do canvas. Monte com
 `montar.mjs --ds <pasta>`: tokens, CSS, React 18 e bundle entram por script, e a
-figura mostra de que commit é o DS. Nunca escreva esses bytes.
+figura mostra de que commit é o DS, quando ele diz. Nunca escreva esses bytes.
 
 1. **Com bundle:** `<w-ds componente="…">` e as props num `<script
    type="application/json">`. Antes, leia a página (README) de cada componente que
    vai usar; props chutadas desenham tela errada.
-2. **Proposta é mudança:** a opção parte da tela de hoje (`de="<id>"`), traz só
-   o que muda (props no JSON, CSS num `<style>` filho) e marca isso (`muda`). Igual
-   à de hoje é erro do check.
+2. **Variação:** uma proposta parte da tela de hoje (`de="<id>"`), traz só o
+   que muda (props no JSON, CSS num `<style>` filho) e marca isso (`muda`).
 3. **Reserva, nesta ordem, com o motivo no chat:** DS só com CSS, com a marcação
    do produto à mão dentro de `w-ds`; print real em `w-shot`, com a data (o que
    quem pede mandou entra sempre); wireframe do kit, com `state` "wireframe".

@@ -11,7 +11,7 @@ Quem decide olha o caso e responde no chat; nada é aplicado antes da resposta.
    atual na fonte e escreva cada uma com a pergunta, o que acontece, as opções no
    mesmo caso e a resposta com a recomendada, num `<d-answer>`. As telas, a atual e
    a de cada opção, saem do design system do produto (`w-ds`, montado com
-   `--ds`) e dos prints reais (`w-shot`); a opção sempre muda a tela de hoje.
+   `--ds`) e dos prints reais (`w-shot`).
 2. A [saída](../../references/decisao.md#a-saída) vem do host e da pergunta: no
    canvas de Design, os [boards](../../references/decisoes/boards.md); sem canvas,
    `node scripts/montar.mjs --novo decidir <destino.html> --ds <pasta do DS>`; pergunta de layout, a

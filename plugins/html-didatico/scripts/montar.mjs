@@ -77,7 +77,7 @@ if (c >= 0) {
   const titulo = tituloArg ?? corpo.match(/<d-cover[^>]*>([\s\S]*?)<\/d-cover>/)?.[1].replace(/<[^>]+>/g, '').trim() ?? 'html-didatico'
   mkdirSync(dirname(resolve(destino)), { recursive: true })
   writeFileSync(resolve(destino), documento({ titulo, corpo, cssDaPagina: estilo ? estilo[1].trim() + '\n' : '', ds: dsPedido?.bloco }))
-  console.log(`montado: ${resolve(destino)}${dsPedido ? `\ndesign system: ${dsPedido.nome} · ${dsPedido.ref} (use ds="${dsPedido.nome}" em <w-ds>)` : ''}`)
+  console.log(`montado: ${resolve(destino)}${dsPedido ? `\ndesign system: ${dsPedido.nome}${dsPedido.ref ? ` · ${dsPedido.ref}` : ''} (use ds="${dsPedido.nome}" em <w-ds>)` : ''}`)
 } else if (n >= 0) {
   // O documento nasce de uma cópia: o kit chega inteiro e ninguém o redigita. Depois é só trocar o corpo.
   const base = BASES[process.argv[n + 1]], destino = process.argv[n + 2]
@@ -87,7 +87,7 @@ if (c >= 0) {
   mkdirSync(dirname(alvo), { recursive: true })
   // O DS de exemplo do ouro não vai para o documento: só o do produto, quando --ds vem.
   writeFileSync(alvo, trocarDS(readFileSync(resolve(raiz, 'references/kit', base), 'utf8'), dsPedido?.bloco))
-  console.log(`criado: ${alvo}\nbase: references/kit/${base}${dsPedido ? `\ndesign system: ${dsPedido.nome} · ${dsPedido.ref}` : ""}\nTroque o título, a capa e o corpo. O bloco do kit, o sprite e o script ficam como estão.`)
+  console.log(`criado: ${alvo}\nbase: references/kit/${base}${dsPedido ? `\ndesign system: ${dsPedido.nome}${dsPedido.ref ? ` · ${dsPedido.ref}` : ''}` : ""}\nTroque o título, a capa e o corpo. O bloco do kit, o sprite e o script ficam como estão.`)
 } else if (i >= 0) {
   const alvo = resolve(process.argv[i + 1])
   let html = readFileSync(alvo, 'utf8')

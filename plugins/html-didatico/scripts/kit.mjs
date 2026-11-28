@@ -60,7 +60,6 @@ export const montarDS = (pasta, refArg) => {
   const ns = info.namespace ?? (jsF && readFileSync(jsF, 'utf8').match(/"namespace":"([^"]+)"/)?.[1])
   const nome = (ns ?? info.title ?? 'produto').toLowerCase().replace(/[^a-z0-9]+/g, '-')
   const ref = refArg ?? tokens?.meta?.ref ?? info.ref
-  if (!ref) throw new Error('o DS não diz de qual commit é (tokens.json meta.ref): passe --ds-ref <branch@commit>')
   const react = (info.libraries ?? []).find(l => l.name === 'react')?.version
   if (jsF && react && !String(react).startsWith('18')) throw new Error(`o bundle pede React ${react}; o kit embute o React 18`)
   const fontes = (tokens?.type?.fonts ?? []).map(f => {
@@ -73,7 +72,7 @@ export const montarDS = (pasta, refArg) => {
   const scripts = jsF ? [ler('references/kit/react18/react.production.min.js'), ler('references/kit/react18/react-dom.production.min.js'), readFileSync(jsF, 'utf8')] : []
   return {
     nome, ref, ns,
-    bloco: `${DS_INI}\n${fontes ? `<style data-ds-fontes>\n${fontes}\n</style>\n` : ''}<template data-ds="${nome}"${ns ? ` data-ns="${ns}"` : ''} data-ref="${ref}"><style>\n${estilo}\n</style></template>\n${scripts.map(t => `<script>\n${semFimDeScript(t)}\n</script>`).join('\n')}\n${DS_FIM}`,
+    bloco: `${DS_INI}\n${fontes ? `<style data-ds-fontes>\n${fontes}\n</style>\n` : ''}<template data-ds="${nome}"${ns ? ` data-ns="${ns}"` : ''}${ref ? ` data-ref="${ref}"` : ''}><style>\n${estilo}\n</style></template>\n${scripts.map(t => `<script>\n${semFimDeScript(t)}\n</script>`).join('\n')}\n${DS_FIM}`,
   }
 }
 

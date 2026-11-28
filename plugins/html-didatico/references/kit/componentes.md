@@ -418,14 +418,14 @@ Um print real da tela, numa moldura. Sem src, o espaço hachurado diz que o prin
 
 ### `<w-ds>`
 
-A tela no design system real do produto, isolada do kit. O DS entra uma vez por montar.mjs --ds (template data-ds). Com componente, o bundle do produto desenha a tela com as props de um <script type="application/json"> filho; sem componente, os filhos são a marcação do produto (DS só com CSS). Opção: de aponta a tela de hoje, o JSON e um <style> filho trazem só o que muda, e muda marca na tela o que mudou; opção igual à base é erro. Vai dentro de w-fig, que diz o estado.
+A tela no design system real do produto, isolada do kit. O DS entra uma vez por montar.mjs --ds (template data-ds). Com componente, o bundle do produto desenha a tela com as props de um <script type="application/json"> filho; sem componente, os filhos são a marcação do produto (DS só com CSS). Variação: de aponta outra w-ds e o JSON e um <style> filho trazem só o que muda; muda marca na tela o que mudou. Vai dentro de w-fig, que diz o estado.
 
 - `ds`: o nome do design system, igual ao data-ds do template
 - `title`: o nome da tela, como no produto
 - `w`: a largura da tela em px (390 no celular); sem w, a da figura
 - `componente`: o componente do bundle que desenha a tela (leia o README dele antes das props)
-- `de`: numa opção, o id da w-ds de hoje de onde ela parte
-- `muda`: numa opção, os seletores do que mudou, marcados pela caneta
+- `de`: o id de outra w-ds de onde esta parte (as props se fundem)
+- `muda`: os seletores do que mudou, marcados pela caneta
 
 ```html
 <w-ds ds="exemplo" title="Resultado"><p class="x-row"><span>HDL-Colesterol</span><b>38 mg/dL</b><span class="x-chip">Baixo</span></p></w-ds>
