@@ -50,7 +50,7 @@ mistos, consulte o [roteamento pela pergunta](plugins/html-didatico/references/r
 ## Regras e leitura progressiva
 
 Cada entrada tem seu fluxo e seu playbook, e nenhuma depende de ler outra
-`SKILL.md`. Núcleo, escrita e portabilidade têm owners comuns; tokens, anatomias
+`SKILL.md`. Núcleo, padrões, conteúdo e portabilidade têm owners comuns; tokens, anatomias
 e primitivos são carregados só para a forma em uso.
 
 - [Núcleo](plugins/html-didatico/references/nucleo.md): fontes e limites, entender, o nó e o que toda entrega declara.
@@ -62,7 +62,7 @@ e primitivos são carregados só para a forma em uso.
 - [Playbook didático](plugins/html-didatico/references/playbooks/didatico.md) e [playbook Aula](plugins/html-didatico/references/playbooks/aula.md), com a anatomia do quadro e os padrões das aulas reais.
 - [Playbook Montagem](plugins/html-didatico/references/playbooks/montagem.md): do primitivo ao consumidor, com os contratos.
 - [Playbook Prova](plugins/html-didatico/references/playbooks/prova.md): pack ausente não significa renderer ausente. Nunca se fabrica prova ou edita saída oficial à mão.
-- [Guia interno de escrita](plugins/html-didatico/references/escrita/guia.md): síntese e consulta progressiva ao texto de Strunk, sem entrada pública.
+- [Padrões](plugins/html-didatico/references/padroes.md): as regras que valem em todas as formas, como a abertura ancorada, a figura que prova a frase e a resposta copiável.
 
 Os [exemplos históricos A–H](docs/historico/exemplos/README.md) mantêm sua origem
 e seus bytes, fora do pacote do plugin. São de antes do design system: o estilo
@@ -171,6 +171,7 @@ host. A publicação segue [AGENTS.md](AGENTS.md).
 As três skills originais viveram em `nmarcofernandess/superflow`, em
 `plugins/superflow/skills/`, de 06/07/2026 a 13/09/2026; o commit `04644e7` as
 removeu. O manual EscalaFlow de 10/06/2026 originou a gramática visual.
-A reorganização preserva os cinco exemplos e o material de escrita.
-*The Elements of Style* (1918), de William Strunk Jr., é texto de domínio público
-incluído com seus créditos em `references/escrita/elements-of-style.md` no plugin.
+A síntese de escrita, inspirada em *The Elements of Style* (1918), de William
+Strunk Jr., mora em `references/conteudo.md`; o texto integral saiu do pacote na 4.8.0. Os princípios de
+design vêm de Stageshow (Benji Taylor), Hallmark (Nutlope), Impeccable (Paul
+Bakaus), Taste Skill (Leon Lin), Griffin Wooldridge e Emil Kowalski (UI Skills).

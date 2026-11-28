@@ -9,7 +9,7 @@ aceite visual atual são os exemplos-ouro do kit.
 | Entrada | Pedido exercitado | Fonte e aceite |
 |---|---|---|
 | HTML Didático (automática) | “Faz um HTML didático do que a gente acabou de discutir.” | A conversa: a entrada passa pelo núcleo, recolhe a pergunta em pauta e o que já foi decidido, escolhe a forma pelo roteamento e diz, em uma linha, qual escolheu e por quê. Não devolve “cartão ou aula?”. |
-| Cartão | “Me mostra por que a idade deste Cálculo está errada.” | O [cartão-ouro](../plugins/html-didatico/references/kit/ouro/cartao.html): a pergunta, o caso em uma linha e três telas do mesmo caso. |
+| Cartão | “Faz um cartão de por que a idade deste Cálculo está errada.” | O [cartão-ouro](../plugins/html-didatico/references/kit/ouro/cartao.html): a pergunta, o caso em uma linha e três telas do mesmo caso. |
 | Aula | “Explique em HTML como o plugin separa suas entradas e referências.” | Estrutura do pacote; a [aula-ouro](../plugins/html-didatico/references/kit/ouro/aula.html) situa fontes, escolha e leitura progressiva com componentes, sem copiar status de outro projeto. |
 | Decidir, maquete | “Compare duas posições para a ação Salvar.” | Hipótese explicitamente proposta; a [maquete-ouro](../plugins/html-didatico/references/kit/ouro/maquete.html) usa o mesmo esqueleto em wireframe, a caneta só na região em disputa e uma recomendação, sem alegar implementação. |
 | Decidir, boards | “Transforme as perguntas abertas de Números e unidades em boards.” | [Exemplo-ouro](../plugins/html-didatico/references/decisoes/exemplos/numeros-e-unidades.mjs); com `--html`, o motor escreve mapa e boards como documentos do kit que passam no check; com a pasta `project/`, escreve os artboards pré-renderizados e o `canvas.json`, e recusa canvas sem o design system HTML Didático. |
@@ -39,8 +39,8 @@ Os exemplos-ouro do kit, [cartão](../plugins/html-didatico/references/kit/ouro/
 | Projeto confirmado sem renderer, antes da execução | Planejamento Rev. 0, status não executado e slots vazios. |
 | Mesmo projeto, resultado real obtido | Preencher o mesmo arquivo e atualizar revisão/veredito. |
 | “Faça um mural e cite este pack” | Aula, anatomia mural, com link para o pack; mural não vira prova. |
-| “Revise só a pontuação” | Recurso interno de escrita; sem HTML obrigatório. |
-| “Me mostra por que a idade deste Cálculo está errada”, no meio da conversa | Cartão, direto ou pela entrada automática: depois de entender e achar o nó, uma página a partir de `montar.mjs --novo cartao`, com a pergunta, o caso em uma linha e as telas que a explicação cita. O [cartão-ouro](../plugins/html-didatico/references/kit/ouro/cartao.html) é o caso. |
+| “Revise só a pontuação” | Resposta no chat, pela escrita de Conteúdo; sem HTML. |
+| “Faz um HTML de por que a idade deste Cálculo está errada”, no meio da conversa | Cartão, direto ou pela entrada automática: depois de entender e achar o nó, uma página a partir de `montar.mjs --novo cartao`, com a pergunta, o caso em uma linha e as telas que a explicação cita. O [cartão-ouro](../plugins/html-didatico/references/kit/ouro/cartao.html) é o caso. |
 | Cartão pronto, antes de entregar | Duas leituras: sem a conversa (título, caso e primeira tela bastam) e só pela figura (cada frase da explicação aparece numa tela, na anotação ou na legenda). Até 90 palavras fora das figuras. |
 | A dúvida pede mais de três telas ou dois casos | Aula, com uma parte por pergunta; não um cartão esticado. |
 | O pedido traz uma explicação longa de quem domina o assunto | Aula: o raciocínio e os exemplos dela ficam, cada exemplo como figura. Não vira cartão nem resumo. |

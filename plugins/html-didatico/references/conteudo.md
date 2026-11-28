@@ -1,132 +1,84 @@
 # Conteúdo
 
-Escreva como quem já domina o assunto: diga como a coisa é, na ordem em que o leitor precisa saber, e pare.
-
-Este arquivo é dono da voz, da ordem e da quantidade do documento didático: o cartão e a aula. Entender o assunto, achar o nó e o que toda entrega declara são do [Núcleo](nucleo.md); reconstruir um significado opaco é de [Reconstruir significado](clareza.md); a revisão de frase é do [guia de escrita](escrita/guia.md).
-
-O trabalho começa no Núcleo, por entender o assunto e achar o nó, e segue aqui em cinco passos, nesta ordem. Os quatro primeiros constroem; o quinto corta. A lista de cortes só entra no fim, porque pensar no que evitar enquanto se escreve puxa exatamente o que se queria evitar.
+Escreva como quem domina o assunto: diga como a coisa é, na ordem em que o leitor
+precisa saber, e pare. Quatro passos constroem; o quinto corta. A lista de cortes
+fica para o fim: pensar no que evitar enquanto escreve puxa o que se quer evitar.
 
 ## 1. Ficha de fatos
 
-Tudo o que o documento tem de específico vem da fonte: o código, a spec, a conversa, a tela. A ficha resume em cinco linhas o que o [Núcleo](nucleo.md) e, quando o assunto está opaco, [Reconstruir significado](clareza.md) estabeleceram:
-
-- **A coisa.** O nome exato, como aparece na tela. O que ela é e onde aparece.
-- **O caso.** Um caso real que atravessa o documento inteiro, com os nomes, valores e mensagens da fonte. Em Cadastrados, acompanhar um item: Sistema → Duplicar para editar → Meu cadastro.
-- **O que acontece.** Ação e resultado, na ordem em que ocorrem.
-- **O que muda o resultado.** As condições e exceções, cada uma com o efeito que tem.
-- **O que falta.** O fato que a fonte não dá. Pergunte ou deixe fora do documento.
-
-Entra no documento o que está confirmado e a decisão que ficou. O que está em curso ou é inferência aparece rotulado, ou fica fora.
-
-Texto vago nasce de ficha vazia. Quando falta fato, o lugar dele é ocupado por adjetivo ou por um número inventado. O conserto é buscar o fato na fonte.
+Cinco linhas, da fonte: **a coisa** (o nome da tela), **o caso** (um caso real que
+atravessa o documento, com nomes, valores e mensagens), **o que acontece** (ação e
+resultado em ordem), **o que muda o resultado** (cada condição com o efeito) e **o
+que falta** (pergunte ou deixe fora). Texto vago nasce de ficha vazia: o adjetivo
+ou o número inventado ocupa o lugar do fato.
 
 ## 2. Leitor e pergunta
 
-Defina quem lê, o que já sabe e o que precisa conseguir fazer quando terminar. A pergunta do leitor escolhe a anatomia do documento:
+A pergunta do leitor escolhe a anatomia:
 
-| O leitor pergunta | Anatomia | Como é | Exemplo-ouro |
-|---|---|---|---|
-| O que está acontecendo aqui? Me mostra. | Cartão | Uma página: a pergunta, o caso em uma linha e as telas citadas na explicação, com pouco texto | [cartão](kit/ouro/cartao.html), com o [playbook Cartão](playbooks/cartao.md) |
-| Como eu faço? | Passo a passo | Sequência numerada. Cada passo tem uma ação, onde ela fica e o que aparece depois | derive da [aula](kit/ouro/aula.html): um quadro por passo |
-| Como funciona? | Explicação | A coisa, um caso acompanhado do começo ao fim, a regra, as condições que mudam o resultado | derive da [aula](kit/ouro/aula.html): os quadros, sem as outras abas |
-| Onde estamos? | Mural | O estado de cada frente, o que mudou desde a última vez, o que falta, a próxima ação | derive da explicação: tabela de frentes com status |
-| Como isso deve ser, e o que falta decidir? | Aula | Quadros em pergunta, um por vez; Na tela, Dúvidas e Leis quando o pedido pede | [aula](kit/ouro/aula.html), o modelo completo, com o [playbook Aula](playbooks/aula.md) |
+| O leitor pergunta | Anatomia | Base |
+|---|---|---|
+| O que está acontecendo aqui? | Cartão: a pergunta, o caso, as telas | [cartão](kit/ouro/cartao.html) |
+| Como eu faço? | Passo a passo: ação, onde fica, o que aparece | [aula](kit/ouro/aula.html), um quadro por passo |
+| Como funciona? | Explicação: a coisa, um caso do começo ao fim, a regra, as condições | [aula](kit/ouro/aula.html), sem as outras abas |
+| Onde estamos? | Mural: estado de cada frente, o que mudou, a próxima ação | derive da explicação |
+| Como deve ser, e o que falta decidir? | Aula em quadros | [aula](kit/ouro/aula.html) e o [playbook](playbooks/aula.md) |
 
-**Tamanho.** Conte as perguntas que o leitor faria e as telas que a explicação cita. Até três telas do mesmo caso cabem num cartão. Um assunto inteiro, uma operação com vários passos ou o raciocínio longo de quem pediu pedem documento, com uma parte por pergunta.
-
-**Camada.** Por padrão o documento fala do produto: o que a pessoa encontra, faz e obtém. Quando o mesmo documento também orienta quem vai mexer no código, abra uma aba Arquitetura (peça `tabs`) com uma árvore curta de arquivos, a responsabilidade de cada um, e um caso seguido da tela até a gravação.
-
-**Gênero.** O documento ensina como funciona e, quando há, traz a decisão que ficou. As versões e o histórico da decisão moram na conversa ou no registro que o projeto já usa. O que deve acontecer e como reconhecer que funcionou mora na spec.
+Por padrão o documento fala do produto. Se também orienta quem mexe no código,
+abra uma aba Arquitetura: árvore curta de arquivos e um caso seguido da tela até
+a gravação. Histórico da decisão fica na conversa; o documento traz a decisão
+que ficou.
 
 ## 3. Espinha
 
-Antes do texto, escreva uma linha por parte: o que ela ensina de novo e em que forma.
+Uma linha por parte: o que ela ensina de novo e em que forma.
 
-- **Uma parte tem um assunto,** um título que o nomeia e, quando ajuda, uma figura que mostra a relação. Se a parte pede "além disso", são duas partes.
-- **Uma pergunta, uma parte.** Liste as perguntas do leitor, na ordem em que nasceriam. Cada uma ganha uma parte. Duas partes que respondem à mesma pergunta viram uma. A abertura que repete o título, o "por que importa" sem dado novo e o fecho que resume as partes respondem a pergunta nenhuma: o que têm de fato vira uma frase na parte vizinha.
-- **A parte existe quando a ficha tem material para ela.** A contagem segue o conteúdo: quatro passos são quatro passos.
-- **A pergunta escolhe a representação,** e a representação escolhe a largura: nem toda parte é texto de um lado e figura do outro ([A forma segue o conteúdo](padroes.md#a-forma-segue-o-conteúdo)). Para cada pergunta, descreva em uma linha duas representações possíveis e fique com aquela em que a resposta se vê sem a prosa:
-
-| A pergunta | O leitor precisa ver | Representação |
-|---|---|---|
-| Onde isso aparece? O que a pessoa vê e faz? | O lugar e o valor, como na tela | Cena |
-| Por que deu esse valor? De onde vem a diferença? | Os eventos entre um ponto e outro, ou a conta linha por linha | Linha do tempo, ficha com a conta |
-| O que muda o quê? Quais ações afetam? | Todas as ações contra os mesmos campos | Tabela ou matriz |
-| Em que ordem acontece? | Os passos em sequência | Sequência numerada, fluxo |
-| Quanto pesa? Qual é maior? | Os números na mesma escala | Barras, número em destaque |
-| Como as coisas se ligam? | Quem entrega o quê para quem | Esquema |
-| Onde mora cada responsabilidade? | O lugar de cada uma | Árvore |
-| Qual escolher? | As saídas no mesmo caso, lado a lado | Uma figura por opção |
-| A regra vale em todas as situações? | Todas as situações de uma vez, com o caso marcado | Matriz gerada da fonte |
-| O que acontece quando eu troco? | A tela antes e depois do gesto | Peça que o leitor mexe (`w-states`) |
-| Como o número é calculado? | As entradas do caso e o resultado mudando | Conta que o leitor mexe (`w-sim`) |
-| Como é essa tela? | A tela real, inteira, com o estado dito | A tela em largura de desktop |
-| O que o sistema disse? | O texto literal, o que significa e o que fazer | A mensagem e uma tabela |
-| O que muda o resultado? | A condição junto do passo que ela afeta | Aviso |
-
-Um exemplo com o Cálculo datado de 05/11/2025 que mostra 46 anos para quem tinha 44: a ficha mostra onde a inconsistência aparece, a linha do tempo explica os dois anos de diferença e a tabela mostra que gestos mexem na idade. Trocadas de lugar, nenhuma responde. Quando a explicação cita telas do produto, a representação é a própria tela: o [cartão-ouro](kit/ouro/cartao.html) conta o mesmo caso com o editor, o modal de import e o dado trazido.
-
-Leia só os títulos em sequência. Se eles contam a história, a espinha está pronta.
+- Uma pergunta do leitor, uma parte, na ordem em que nasceriam. "Além disso"
+  são duas partes; duas partes sobre a mesma pergunta viram uma.
+- Abertura que repete o título, "por que importa" sem dado e fecho que resume não
+  respondem a nada: saem.
+- Para cada pergunta, pense em duas representações e fique com aquela em que a
+  resposta se vê sem a prosa ([a tabela](padroes.md#a-forma-segue-o-conteúdo)).
+- Lidos só os títulos, a história se conta.
 
 ## 4. Escrita
 
-- **Comece pela coisa.** O que ela é, onde aparece e o que acontece quando alguém a usa.
-- **Dê a regra pelo lado em que ela funciona,** com um exemplo que a carrega: "Cada linha informa a quantidade de uma dose. Se uma dose tem 100 mg, meia dose tem 50 mg."
-- **Apresente cada informação no primeiro ponto em que ela ajuda.** A dúvida previsível já encontra a resposta ali.
-- **Use o mesmo nome do começo ao fim,** o nome que está na tela.
-- **Ponha o fato onde o adjetivo quer entrar.** "Rápido" vira o tempo; "simples" vira a contagem de passos.
-- **Explique o mecanismo com verbos:** o que a pessoa faz, o que o sistema faz em seguida.
-- **Escreva números dentro da frase, com a unidade.**
-- **Diga o que pode ficar para depois.** "Folgas preferidas e horários ficam para depois: o básico já gera escala."
-- **Faça o título nomear a coisa,** em até seis palavras, com um substantivo que o leitor reconhece na tela.
-- **Deixe a figura dizer o resto.** Quando o desenho já mostra a sequência, o texto diz o que ela muda.
-- **Deixe o comprimento da frase seguir o sentido.** A curta fixa um ponto; a longa carrega uma explicação.
+- Comece pela coisa: o que é, onde aparece, o que acontece ao usar.
+- A regra pelo lado em que funciona, com um exemplo: "Se uma dose tem 100 mg,
+  meia dose tem 50 mg."
+- Um nome por coisa, o da tela, do começo ao fim.
+- Fato no lugar do adjetivo: "rápido" vira o tempo.
+- Números dentro da frase, com unidade. Voz ativa, termos concretos.
+- Um assunto por parágrafo; a primeira frase o apresenta.
+- Título nomeia a coisa em até seis palavras.
+- Diga o que pode ficar para depois.
 
-**Quantidade.** A página pode rolar bastante. O que cansa é a tela carregada, então a medida é por tela:
-
-| Medida | Referência |
-|---|---|
-| Um passo | Título, até 3 frases curtas (20 a 35 palavras), o caminho e uma figura |
-| Uma parte de explicação | Até cerca de 70 palavras antes da figura |
-| A tela mais carregada | Até cerca de 130 palavras de prosa |
-
-Gaste palavras onde a ficha sabe mais: uma parte pode ter duas linhas e a seguinte um parágrafo cheio.
+**Quantidade, por tela:** um passo, até três frases curtas e uma figura; uma
+parte, até cerca de 70 palavras antes da figura; a tela mais carregada, até cerca
+de 130 palavras de prosa.
 
 ## 5. Revisão
 
-**Teste de uma leitura, quando pedido ou com documento longo.** É o portão de paráfrase de [Reconstruir significado](clareza.md#closed-book-paraphrase-gate), aplicado ao documento pronto. Alguém que nunca viu o assunto lê uma vez e explica para outra pessoa, com as mesmas palavras do documento, o que é, como usa, o que acontece e o que muda o resultado. Com subagente disponível, entregue a ele só o texto do documento e faça essas quatro perguntas. Se ele precisa voltar para achar a regra, reorganize. Se ele já consegue explicar e o texto continua, corte dali em diante.
-
-**Leitura pela figura.** Para cada pergunta, cubra a prosa e confira o que a figura e a legenda mostram sozinhas. O método e os três vereditos estão em [Design](visual/design.md#leitura-pela-figura).
-
-**A objeção mais forte e visto e lido** são do [Núcleo](nucleo.md#antes-de-entregar) e valem para toda entrega.
-
-**Cortes, cada um com o que entra no lugar:**
+- **[Leitura pela figura](visual/design.md#leitura-pela-figura)**, em toda entrega.
+- **Teste de uma leitura,** quando pedido ou com documento longo: um leitor que
+  nunca viu o assunto (um subagente com só o texto) explica o que é, como usa, o
+  que acontece e o que muda o resultado. Se precisa voltar para achar a regra,
+  reorganize; se já explica e o texto continua, corte.
+- **Cortes, com o que entra no lugar:**
 
 | Tire | Ponha |
 |---|---|
-| O anúncio do que vem ("a seguir", "nesta parte") | A própria coisa |
-| A frase que repete o título | Informação nova, ou nada |
-| O adjetivo que não informa | O fato que ele substituía |
-| A regra dita pelo que a coisa não é | A regra pelo lado em que funciona |
-| A defesa contra uma objeção que ninguém fez | A resposta no ponto em que a dúvida nasce |
-| O histórico da decisão: versões, datas, quem disse | A decisão que ficou; a tentativa que falhou, só com o caso em que quebra |
-| A parte que repete a ideia da anterior com outra figura | Uma parte, com a figura que responde melhor |
-| O segundo nome para a mesma coisa | O primeiro nome, repetido |
-| A piada ou a moral no fim de cada parágrafo | Um fim em informação; o humor cabe uma vez |
-| O nome de arquivo ou função na camada de produto | O que a pessoa vê na tela |
+| Anúncio ("a seguir", "nesta parte") | A coisa |
+| Frase que repete o título | Informação nova, ou nada |
+| Adjetivo que não informa | O fato |
+| Regra pela negativa, "não é X, é Y" | Y afirmado sozinho |
+| Defesa contra objeção que ninguém fez | A resposta onde a dúvida nasce |
+| Histórico: versões, datas, quem disse | A decisão que ficou |
+| Segundo nome para a mesma coisa | O primeiro nome |
+| Piada ou moral no fim do parágrafo | Fim em informação |
+| Nome de arquivo na camada de produto | O que a pessoa vê |
 
-Se tirar uma frase não muda o que o leitor entende, ela sai.
-
-**Depois de cortar, olhe o que entrou no lugar.** Cada corte tem um substituto de plantão:
-
-| Depois de cortar | Costuma aparecer | Faça |
-|---|---|---|
-| "Não é X, é Y" | "Em vez de", "sem o" | Afirme Y sozinho |
-| Adjetivos de venda | Vocabulário calmo: "simplesmente", "na prática" | Um fato |
-| Frases longas | Uma batida de fragmentos | Deixe uma frase por parte correr |
-| Vagueza | Um número ou um nome inventado | A ficha, ou uma linha mais simples |
-| Tríades | Tudo em pares | Liste quantos itens existem |
-
-Uma regra que piorou uma frase é quebrada de propósito.
-
-**O contável fica com o script.** O [check](../scripts/check.mjs) conta fala de processo, muletas, adjetivos de venda, regras ditas pela negativa, molduras de contraste, perguntas respondidas na hora, exclamações, emoji e resíduo de molde, e mede as palavras por tela.
+Depois de cortar, olhe o substituto: "em vez de" no lugar de "não é", "na
+prática" no lugar do adjetivo, fragmentos no lugar da frase longa, tudo em pares
+no lugar das tríades. Se tirar uma frase não muda o que se entende, ela sai. O
+check conta muletas, fala de processo, molduras de contraste e palavras por tela.

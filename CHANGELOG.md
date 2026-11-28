@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.8.0 — 28/11/2026
+
+As regras encolhem para um terço. Origem: o volume de regras (45 mil palavras em Markdown no pacote, 33 mil sem o texto de Strunk) fazia os agentes produzirem HTML pesado; a 4.6.0 tinha registrado esse limite.
+
+- **De 45.446 para 15.047 palavras** em Markdown no pacote (10.858 sem `componentes.md`, que é gerado do `kit.js`). Nenhuma mudança em kit, check, montar, motor de boards nem exemplos-ouro.
+- **Duplicação:** o rodapé repetido nas sete skills vira uma linha; a tabela de forma por conteúdo passa a morar só em Padrões (Conteúdo aponta para ela); o modo sistemas entra no playbook didático; as peças dos boards remetem aos componentes; skills deixam de repetir o que o playbook diz.
+- **Contradições resolvidas:** a maquete dizia "nenhum UI system real" e Decisão manda o design system do produto: estrutura sai em wireframe, aparência no design system. A montagem pedia azul técnico e verde para o delta: passa às marcas do kit (`kind="new"`, a caneta). Design e HTML portátil diziam corpo e título em Helvetica Neue: o título é Instrument Serif, embutida no kit. O cartão põe as telas lado a lado em `d-cols`, agora dito como exceção ao "uma tela por linha".
+- **Texto que não mudava a saída:** as histórias "O caso" de cada padrão, as listas de "o check reprova" (o check diz isso ao rodar), o exemplo histórico longo de Reconstruir significado (agora em português), as tabelas de reflexos e a seção "De onde vem" (os créditos foram para o README da raiz). *The Elements of Style* (12 mil palavras em inglês de 1918, que o próprio guia mandava não ler) sai do pacote; a síntese de escrita mora em Conteúdo.
+- Mantidos: teste dos três segundos, abertura ancorada, figura que prova a frase, resposta copiável, decisão no design system real com prints, componentes `d-*`/`w-*` sem UI externo e o gatilho estreito das descrições, que não mudaram.
+- Limite conhecido, anterior a esta versão: o mapa gerado pelo motor de boards com `--html` reprova no check pela tabela "Já decidido" contada como figura-tabela.
+
 ## 4.7.0 — 28/11/2026
 
 A decisão volta a ser decidida na tela do produto. Origem: o board "Ações e dados do item" (26/11), que Marco aprovou como padrão: a tela em dev e cada saída montadas com o design system real do produto, os prints de dev como fonte, as saídas lado a lado na largura do celular, a recomendada marcada com o porquê e a resposta acumulada para copiar. Desde a 4.0 o plugin remontava o produto em wireframe do kit, e o ouro de decisão ensinava isso.
