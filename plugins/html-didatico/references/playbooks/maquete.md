@@ -23,6 +23,9 @@ plugin. Os fatos dele valem para a data dele: copie a forma, nunca os dados.
   Sem numerais gigantes, sombras ou decoração.
 - Nenhum UI system real: o wireframe é mais didático que a cópia do produto, e a
   aprovação expressa intenção, não escolha de componente de produto.
+- Quando o que se escolhe é como a tela vai ficar, e não onde as coisas moram, a
+  pergunta é uma decisão: as telas saem no design system do produto (`w-ds`),
+  como manda [Decisão](../decisao.md#a-gramática).
 
 ## Comparação, quando pedida
 

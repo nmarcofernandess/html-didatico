@@ -1,11 +1,181 @@
-<!-- Decidir: uma aba por decisão. Cada decisão é contada em três quadros de tela inteira, no mesmo caso:
-     o que acontece, como está em dev e como fica com a recomendação. Depois, a resposta em cartões, copiada com a pergunta junto.
-     A caneta (is-mark) fica só na linha de que a decisão fala. -->
+<!-- Decidir: uma aba por decisão, contada no design system real do produto.
+     O CSS do produto vem no <template data-ds>, copiado do design system dele (aqui, o do produto do exemplo; no seu
+     documento, o do produto de quem pede, achado na fonte). Toda tela, a de hoje e a de cada saída, é montada com os
+     componentes dele e os dados do caso, dentro de <w-ds>; a moldura, o estado, a caneta e a resposta são do kit.
+     Print real, quando existe, entra em <w-shot> no lugar da tela de hoje remontada. -->
+<template data-ds="dietflow">
+<style>
+:root{--body-bg:#f3f4f6;--background:#ffffff;--foreground:#11181c;--foreground-500:#71717a;--content1:#ffffff;--content1-foreground:#11181c;--content2:#f9fafb;--content2-foreground:#11181c;--content3:#d1d5db;--content3-foreground:#11181c;--content4:#f4f4f5;--content4-foreground:#52525b;--divider:#ebebec;--focus:#10b981;--overlay:#000000;--primary:#66cc8a;--primary-foreground:#ffffff;--primary-50:#ecf9f0;--primary-100:#d1f0dc;--primary-200:#b6e7c7;--primary-300:#9cdeb3;--primary-400:#81d59e;--primary-500:#66cc8a;--primary-600:#54a872;--primary-700:#42855a;--primary-800:#306142;--primary-900:#1f3d29;--secondary:#377cfb;--secondary-foreground:#000000;--secondary-50:#e6efff;--secondary-100:#c3d8fe;--secondary-200:#a0c1fd;--secondary-300:#7daafc;--secondary-400:#5a93fc;--secondary-500:#377cfb;--secondary-600:#2d66cf;--secondary-700:#2451a3;--secondary-800:#1a3b77;--secondary-900:#11254b;--success:#00a96e;--success-foreground:#ffffff;--success-50:#dff4ed;--success-100:#b3e5d4;--success-200:#86d6ba;--success-300:#59c7a1;--success-400:#2db887;--success-500:#00a96e;--success-600:#008b5b;--success-700:#006e48;--success-800:#005034;--success-900:#003321;--warning:#ffbe00;--warning-foreground:#000000;--warning-50:#fff7df;--warning-100:#ffecb3;--warning-200:#ffe086;--warning-300:#ffd559;--warning-400:#ffc92d;--warning-500:#ffbe00;--warning-600:#d29d00;--warning-700:#a67c00;--warning-800:#795a00;--warning-900:#4d3900;--danger:#ff5861;--danger-foreground:#000000;--danger-50:#ffeaeb;--danger-100:#ffcdd0;--danger-200:#ffb0b4;--danger-300:#ff9298;--danger-400:#ff757d;--danger-500:#ff5861;--danger-600:#d24950;--danger-700:#a6393f;--danger-800:#792a2e;--danger-900:#4d1a1d;--default:#d1d5db;--default-foreground:#000000;--default-50:#f9fafb;--default-100:#f3f4f6;--default-200:#e5e7eb;--default-300:#d1d5db;--default-400:#9ca3af;--default-500:#6b7280;--default-600:#4b5563;--default-700:#374151;--default-800:#1f2937;--default-900:#111827;--agenda-agendada:#f5a524;--agenda-confirmada:#4c84f5;--agenda-concluida:#34c77b;--agenda-faltou:#e85555;--agenda-tarefa:#8b73f0;--agenda-compromisso:#f0893a;--agenda-evento:#7c5cbf;--paper-accent:#66cc8a;--paper-accent-active:#54a872;--paper-fg-primary:#11181c;--paper-fg-secondary:#374151;--paper-fg-muted:#6b7280;--paper-fg-subtle:#9ca3af;--paper-border:#ebebec;--paper-border-strong:#d1d5db;--paper-bg-card-2:#f9fafb;--paper-saldo-deficit:#c2410c;--paper-saldo-superavit:#b45309;--paper-macro-ptn:#1f8a5b;--paper-macro-cho:#67ab88;--paper-macro-lip:#b3d4c3;--paper-macro-4:#dcebe1;--radius-small:8px;--radius-medium:12px;--radius-large:14px;--radius-full:9999px;--shadow-small:0px 0px 5px 0px rgb(0 0 0 / 0.02), 0px 2px 10px 0px rgb(0 0 0 / 0.06), 0px 0px 1px 0px rgb(0 0 0 / 0.3);--shadow-medium:0px 0px 15px 0px rgb(0 0 0 / 0.03), 0px 2px 30px 0px rgb(0 0 0 / 0.08), 0px 0px 1px 0px rgb(0 0 0 / 0.3);--shadow-large:0px 0px 30px 0px rgb(0 0 0 / 0.04), 0px 30px 60px 0px rgb(0 0 0 / 0.12), 0px 0px 1px 0px rgb(0 0 0 / 0.3);--comfortable-gap:24px;--comfortable-section:40px;--comfortable-list:16px;--comfortable-section-gap:8px;--comfortable-card-padding:16px;--comfortable-card-stack:20px;--compact-gap:20px;--compact-section:32px;--compact-list:12px;--compact-section-gap:6px;--compact-card-padding:16px;--compact-card-stack:16px;--dense-gap:16px;--dense-section:24px;--dense-list:8px;--dense-section-gap:4px;--dense-card-padding:12px;--dense-card-stack:12px;--shell-gutter:24px;--page-padding-x:32px;--page-padding-top:24px;--modal-padding-x:24px;--drawer-padding-x:16px;--toolbar-gap:12px;--border-small:1px;--border-medium:2px;--border-large:3px;--opacity-disabled:0.5;--opacity-hover-light:0.8;--opacity-hover-dark:0.9;--opacity-done:0.6;--opacity-past:0.7;--font-sans:Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--font-mono:"Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;--text-ts-displaySmall:700 36px/40px var(--font-sans);--text-ts-headlineSmall:600 24px/32px var(--font-sans);--text-ts-titleLarge:600 20px/28px var(--font-sans);--text-ts-titleMedium:600 18px/28px var(--font-sans);--text-ts-titleSmall:500 16px/24px var(--font-sans);--text-ts-bodyLarge:400 16px/24px var(--font-sans);--text-ts-bodyMedium:400 14px/20px var(--font-sans);--text-ts-bodySmall:400 12px/16px var(--font-sans);--text-ts-labelLarge:500 14px/20px var(--font-sans);--text-ts-labelSmall:500 12px/16px var(--font-sans);--text-mono-time:400 14px/20px var(--font-sans);}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--body-bg:#000000;--background:#131316;--foreground:#f8fafc;--foreground-500:#a1a1aa;--content1:#18181b;--content1-foreground:#f8fafc;--content2:#1f1f23;--content2-foreground:#f8fafc;--content3:#2a2a30;--content3-foreground:#f8fafc;--content4:#27272a;--content4-foreground:#a1a1aa;--divider:#27272a;--focus:#34d399;--primary-foreground:#0d2218;--primary-50:#1f3d29;--primary-100:#306142;--primary-200:#42855a;--primary-300:#54a872;--primary-400:#66cc8a;--primary-500:#81d59e;--primary-600:#9cdeb3;--primary-700:#b6e7c7;--primary-800:#d1f0dc;--primary-900:#ecf9f0;--secondary-50:#11254b;--secondary-100:#1a3b77;--secondary-200:#2451a3;--secondary-300:#2d66cf;--secondary-400:#377cfb;--secondary-500:#5a93fc;--secondary-600:#7daafc;--secondary-700:#a0c1fd;--secondary-800:#c3d8fe;--secondary-900:#e6efff;--success-foreground:#0d2218;--success-50:#003321;--success-100:#005034;--success-200:#006e48;--success-300:#008b5b;--success-400:#00a96e;--success-500:#2db887;--success-600:#59c7a1;--success-700:#86d6ba;--success-800:#b3e5d4;--success-900:#dff4ed;--warning-50:#4d3900;--warning-100:#795a00;--warning-200:#a67c00;--warning-300:#d29d00;--warning-400:#ffbe00;--warning-500:#ffc92d;--warning-600:#ffd559;--warning-700:#ffe086;--warning-800:#ffecb3;--warning-900:#fff7df;--danger-50:#4d1a1d;--danger-100:#792a2e;--danger-200:#a6393f;--danger-300:#d24950;--danger-400:#ff5861;--danger-500:#ff757d;--danger-600:#ff9298;--danger-700:#ffb0b4;--danger-800:#ffcdd0;--danger-900:#ffeaeb;--default:#71717a;--default-foreground:#ffffff;--default-50:#09090b;--default-100:#18181b;--default-200:#27272a;--default-300:#3f3f46;--default-400:#52525b;--default-500:#71717a;--default-600:#a1a1aa;--default-700:#d4d4d8;--default-800:#e4e4e7;--default-900:#f4f4f5;--shadow-small:0px 0px 5px 0px rgb(0 0 0 / 0.05), 0px 2px 10px 0px rgb(0 0 0 / 0.2), inset 0px 0px 1px 0px rgb(255 255 255 / 0.15);--shadow-medium:0px 0px 15px 0px rgb(0 0 0 / 0.06), 0px 2px 30px 0px rgb(0 0 0 / 0.22), inset 0px 0px 1px 0px rgb(255 255 255 / 0.15);--shadow-large:0px 0px 30px 0px rgb(0 0 0 / 0.07), 0px 30px 60px 0px rgb(0 0 0 / 0.26), inset 0px 0px 1px 0px rgb(255 255 255 / 0.15);}}:root[data-theme="dark"]{--body-bg:#000000;--background:#131316;--foreground:#f8fafc;--foreground-500:#a1a1aa;--content1:#18181b;--content1-foreground:#f8fafc;--content2:#1f1f23;--content2-foreground:#f8fafc;--content3:#2a2a30;--content3-foreground:#f8fafc;--content4:#27272a;--content4-foreground:#a1a1aa;--divider:#27272a;--focus:#34d399;--primary-foreground:#0d2218;--primary-50:#1f3d29;--primary-100:#306142;--primary-200:#42855a;--primary-300:#54a872;--primary-400:#66cc8a;--primary-500:#81d59e;--primary-600:#9cdeb3;--primary-700:#b6e7c7;--primary-800:#d1f0dc;--primary-900:#ecf9f0;--secondary-50:#11254b;--secondary-100:#1a3b77;--secondary-200:#2451a3;--secondary-300:#2d66cf;--secondary-400:#377cfb;--secondary-500:#5a93fc;--secondary-600:#7daafc;--secondary-700:#a0c1fd;--secondary-800:#c3d8fe;--secondary-900:#e6efff;--success-foreground:#0d2218;--success-50:#003321;--success-100:#005034;--success-200:#006e48;--success-300:#008b5b;--success-400:#00a96e;--success-500:#2db887;--success-600:#59c7a1;--success-700:#86d6ba;--success-800:#b3e5d4;--success-900:#dff4ed;--warning-50:#4d3900;--warning-100:#795a00;--warning-200:#a67c00;--warning-300:#d29d00;--warning-400:#ffbe00;--warning-500:#ffc92d;--warning-600:#ffd559;--warning-700:#ffe086;--warning-800:#ffecb3;--warning-900:#fff7df;--danger-50:#4d1a1d;--danger-100:#792a2e;--danger-200:#a6393f;--danger-300:#d24950;--danger-400:#ff5861;--danger-500:#ff757d;--danger-600:#ff9298;--danger-700:#ffb0b4;--danger-800:#ffcdd0;--danger-900:#ffeaeb;--default:#71717a;--default-foreground:#ffffff;--default-50:#09090b;--default-100:#18181b;--default-200:#27272a;--default-300:#3f3f46;--default-400:#52525b;--default-500:#71717a;--default-600:#a1a1aa;--default-700:#d4d4d8;--default-800:#e4e4e7;--default-900:#f4f4f5;--shadow-small:0px 0px 5px 0px rgb(0 0 0 / 0.05), 0px 2px 10px 0px rgb(0 0 0 / 0.2), inset 0px 0px 1px 0px rgb(255 255 255 / 0.15);--shadow-medium:0px 0px 15px 0px rgb(0 0 0 / 0.06), 0px 2px 30px 0px rgb(0 0 0 / 0.22), inset 0px 0px 1px 0px rgb(255 255 255 / 0.15);--shadow-large:0px 0px 30px 0px rgb(0 0 0 / 0.07), 0px 30px 60px 0px rgb(0 0 0 / 0.26), inset 0px 0px 1px 0px rgb(255 255 255 / 0.15);}
+/* DietFlow DS — recriações para protótipo. Valores copiados do código real
+   (HeroUI 2.8 + Tailwind 4 + tokens do tailwind.config.ts). Cores sempre via
+   tokens; alpha via color-mix (equivale a hsl(var(--heroui-x) / a)). */
+
+body { margin: 0; font-family: var(--font-sans); background: var(--body-bg); color: var(--foreground); -webkit-font-smoothing: antialiased; }
+.df-root, .df-root * { box-sizing: border-box; }
+.df-root { font-family: var(--font-sans); color: var(--foreground); font-size: 14px; line-height: 20px; }
+.df-pad { padding: 16px; }
+.df-stage { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.df-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.df-col { display: flex; flex-direction: column; gap: 12px; }
+.df-grow { flex: 1 1 auto; min-width: 0; }
+.df-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* typeScale: as classes .ts-* vêm de tokens.css (type.groups). Aqui só o eyebrow, que precisa de transform/cor. */
+.ts-eyebrow { font-size: 12px; line-height: 16px; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--default-500); }
+.fg { color: var(--foreground); }
+.fg-700 { color: var(--default-700); }
+.fg-600 { color: var(--default-600); }
+.fg-500 { color: var(--default-500); }
+.fg-400 { color: var(--default-400); }
+.fg-primary { color: var(--primary); }
+.fg-accent { color: var(--primary-700); }
+.fg-danger { color: var(--danger); }
+.fg-warning { color: var(--warning-700); }
+.fg-success { color: var(--success); }
+.mono { font-family: var(--font-mono); }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Ícone Iconify lucide (stroke 2, 24 viewBox), tamanho em 1em por padrão */
+.df-icon { display: inline-block; flex-shrink: 0; vertical-align: middle; }
+
+/* Divider HeroUI */
+.df-divider { border: 0; height: 1px; background: var(--divider); width: 100%; margin: 0; flex-shrink: 0; }
+.df-divider-v { width: 1px; align-self: stretch; background: var(--divider); flex-shrink: 0; }
+
+/* Button — HeroUI v2 (size × variant × color) */
+.df-btn { font: inherit; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border: 0; cursor: pointer; user-select: none; overflow: hidden; outline: none; transition: opacity .15s, background-color .15s, transform .1s; text-decoration: none; flex-shrink: 0; }
+.df-btn:active { transform: scale(.97); }
+.df-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.df-btn[disabled], .df-btn.is-disabled { opacity: .5; cursor: default; pointer-events: none; }
+.df-btn-sm { height: 32px; min-width: 64px; padding: 0 12px; font-size: 12px; line-height: 16px; border-radius: var(--radius-small); }
+.df-btn-md { height: 40px; min-width: 80px; padding: 0 16px; font-size: 14px; line-height: 20px; border-radius: var(--radius-medium); }
+.df-btn-lg { height: 48px; min-width: 96px; padding: 0 24px; font-size: 16px; line-height: 24px; border-radius: var(--radius-large); gap: 12px; }
+.df-btn-icon.df-btn-sm { width: 32px; min-width: 32px; padding: 0; }
+.df-btn-icon.df-btn-md { width: 40px; min-width: 40px; padding: 0; }
+.df-btn-icon.df-btn-lg { width: 48px; min-width: 48px; padding: 0; }
+.df-btn-full { width: 100%; }
+.df-btn .df-btn-label { overflow: hidden; text-overflow: ellipsis; }
+/* solid */
+.df-btn-solid { color: var(--c-fg); background: var(--c); }
+.df-btn-solid:hover { opacity: .8; }
+/* bordered — border-medium = 2px */
+.df-btn-bordered { background: transparent; border: 2px solid var(--c-border); color: var(--c-text); }
+.df-btn-bordered:hover { opacity: .8; }
+/* light */
+.df-btn-light { background: transparent; color: var(--c-text); }
+.df-btn-light:hover { background: color-mix(in srgb, var(--c) 20%, transparent); }
+.df-btn-light.c-default:hover { background: color-mix(in srgb, var(--default) 40%, transparent); }
+/* flat */
+.df-btn-flat { background: color-mix(in srgb, var(--c) 20%, transparent); color: var(--c-flat); }
+.df-btn-flat.c-default { background: color-mix(in srgb, var(--default) 40%, transparent); }
+.df-btn-flat:hover { opacity: .8; }
+.c-default { --c: var(--default); --c-fg: var(--default-foreground); --c-border: var(--default); --c-text: var(--foreground); --c-flat: var(--default-700); }
+.df-btn-light.c-default { --c-text: var(--default-foreground); }
+.c-primary { --c: var(--primary); --c-fg: var(--primary-foreground); --c-border: var(--primary); --c-text: var(--primary); --c-flat: var(--primary-600); }
+.c-secondary { --c: var(--secondary); --c-fg: var(--secondary-foreground); --c-border: var(--secondary); --c-text: var(--secondary); --c-flat: var(--secondary-600); }
+.c-success { --c: var(--success); --c-fg: var(--success-foreground); --c-border: var(--success); --c-text: var(--success); --c-flat: var(--success-700); }
+.c-warning { --c: var(--warning); --c-fg: var(--warning-foreground); --c-border: var(--warning); --c-text: var(--warning); --c-flat: var(--warning-700); }
+.c-danger { --c: var(--danger); --c-fg: var(--danger-foreground); --c-border: var(--danger); --c-text: var(--danger); --c-flat: var(--danger-600); }
+.df-spinner { width: 1em; height: 1em; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: df-spin .8s linear infinite; display: inline-block; }
+@keyframes df-spin { to { transform: rotate(360deg); } }
+
+/* ButtonGroup (ViewModeButtonGroup, DatePresetPills) */
+.df-btn-group { display: inline-flex; border-radius: var(--radius-small); overflow: hidden; }
+.df-btn-group > .df-btn { border-radius: 0; }
+
+/* Chip — HeroUI v2 */
+.df-chip { display: inline-flex; align-items: center; max-width: fit-content; white-space: nowrap; border-radius: 9999px; height: 24px; padding: 0 4px; font-size: 12px; line-height: 16px; flex-shrink: 0; box-sizing: border-box; }
+.df-chip > .df-chip-content { padding: 0 4px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
+.df-chip-md { height: 28px; font-size: 14px; }
+.df-chip-md > .df-chip-content { padding: 0 8px; }
+.df-chip-radius-sm { border-radius: var(--radius-small); }
+.df-chip .df-icon { margin: 0 2px; }
+.df-chip-solid { background: var(--c); color: var(--c-fg); }
+.df-chip-flat { background: color-mix(in srgb, var(--c) 20%, transparent); color: var(--c-flat); }
+.df-chip-flat.c-default { background: color-mix(in srgb, var(--default) 40%, transparent); color: var(--default-700); }
+.df-chip-bordered { border: 2px solid var(--c-border); color: var(--c-text); background: transparent; }
+.df-chip-light { color: var(--c-text); background: transparent; }
+.df-chip-dot { border: 2px solid var(--default); color: var(--foreground); }
+.df-chip-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin: 0 2px 0 4px; }
+.df-chip-close { display: inline-flex; cursor: pointer; opacity: .7; }
+
+/* Card (HeroUI Card) — superfície borda XOR sombra. Tela = shadow-small sem borda; papel = borda 1px sem sombra. */
+.df-card { position: relative; display: flex; flex-direction: column; background: var(--content1); border-radius: var(--radius-large); box-shadow: var(--shadow-small); min-width: 0; overflow: hidden; }
+.df-card.is-paper { box-shadow: none; border: 1px solid var(--default-200); background: #fff; }
+.df-card.lvl-2 { background: var(--content2); }
+.df-card.lvl-3 { background: var(--content3); }
+.df-card.lvl-4 { background: var(--content4); }
+.df-card.is-flat { box-shadow: none; }
+.df-card.is-bordered-200 { box-shadow: none; border: 1px solid var(--default-200); }
+.df-card.is-pressable { cursor: pointer; transition: transform .1s, background .15s; }
+.df-card.is-pressable:hover { background: color-mix(in srgb, var(--content2) 60%, var(--content1)); }
+.df-card.is-selected { box-shadow: 0 0 0 2px var(--primary), 0 10px 15px -3px rgb(0 0 0 / .1); background: color-mix(in srgb, var(--success-50) 50%, var(--content1)); }
+.df-card.is-trash { opacity: .75; }
+.df-card-body { padding: 16px; display: flex; flex-direction: column; min-width: 0; }
+.df-card-footer { padding: 12px 16px; border-top: 1px solid var(--default-100); display: flex; align-items: center; gap: 8px; }
+/* Utilitários de card */
+.df-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.df-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.df-wrap { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+.df-full { width: 100%; }
+/* Tooltips e menus de ação saem da borda do card (no app são portais). */
+.df-card.df-bcc, .df-card.df-bec { overflow: visible; }
+
+/* HeroUITable — wrapper nativo com p-4; o thead deixa 5px antes do corpo; th h-10 com pontas arredondadas */
+.df-table-wrap { width: 100%; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--default-200); background: var(--content1); padding: 16px; overflow-x: auto; overflow-y: hidden; }
+.df-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 100%; }
+.df-table thead::after { content: ""; display: table-row; height: 5px; }
+.df-table th { height: 40px; background: var(--default-50); color: var(--default-600); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; font-size: 12px; line-height: 16px; padding: 0 12px; white-space: nowrap; vertical-align: middle; text-align: left; }
+.df-table th:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+.df-table th:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+.df-table th.is-sortable { cursor: pointer; }
+.df-table th.is-sortable:hover { color: var(--default-500); }
+.df-sort-ico { margin-left: 4px; vertical-align: middle; opacity: 0; transition: transform .2s, opacity .15s; }
+.df-table th.is-sortable:hover .df-sort-ico, .df-sort-ico.is-on { opacity: 1; }
+.df-sort-ico.is-asc { transform: rotate(180deg); }
+.df-table td { border-bottom: 1px solid var(--default-100); color: var(--foreground); vertical-align: middle; }
+.df-table tr:last-child td { border-bottom: 0; }
+.df-table tr.is-deleted td { opacity: .6; background: var(--default-50); }
+.df-table tr.is-disabled td { opacity: .6; }
+.df-table tr.is-selected td { background: var(--primary-50); }
+.df-table tr.is-clickable { cursor: pointer; }
+.df-table tr.is-clickable:hover td { background: var(--default-50); }
+.df-table .is-sticky-first { position: sticky; left: 0; z-index: 10; background: var(--content1); }
+.df-table th.is-sticky-first { z-index: 20; background: var(--default-50); }
+
+/* UniversalTable */
+.df-utable { width: 100%; border-collapse: collapse; font-size: 14px; }
+.df-utable th { height: 40px; background: var(--default-50); color: var(--default-600); text-transform: uppercase; letter-spacing: .025em; font-size: 12px; font-weight: 600; white-space: nowrap; padding: 0 12px; vertical-align: middle; }
+.df-utable th:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+.df-utable th:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+.df-ut-row td { border-top: 1px solid var(--default-100); vertical-align: middle; height: 44px; }
+.df-ut-row.is-first td { border-top: 0; }
+.df-ut-row:hover td { background: var(--default-50); }
+.df-ut-row.is-deleted td { opacity: .6; background: var(--default-50); }
+.df-ut-grip { opacity: .5; cursor: grab; }
+.df-ut-grip:hover { opacity: 1; }
+.df-ut-grip[disabled] { cursor: not-allowed; }
+/* sticky/stickyEnd só fixam a partir de md (768px); abaixo, todas as colunas rolam juntas */
+@media (min-width: 768px) {
+  .df-utable .is-sticky-start { position: sticky; left: 0; z-index: 10; background: var(--content1); border-right: 1px solid var(--default-100); box-shadow: 2px 0 4px -2px rgba(0,0,0,.06); }
+  .df-utable th.is-sticky-start { background: var(--default-50); z-index: 20; }
+  .df-utable .is-sticky-end { position: sticky; right: 0; z-index: 10; background: var(--content1); border-left: 1px solid var(--default-100); box-shadow: -2px 0 4px -2px rgba(0,0,0,.06); }
+  .df-utable th.is-sticky-end { background: var(--default-50); z-index: 20; }
+}
+.df-ut-divider { display: flex; align-items: center; gap: 8px; padding: 12px 8px 6px; cursor: pointer; }
+.df-ut-line { flex: 1; height: 1px; background: var(--divider); }
+.ts-titleSmall { font: var(--text-ts-titleSmall); }
+.ts-bodySmall { font: var(--text-ts-bodySmall); color: var(--default-500); }
+.df-utable td { padding: 0 12px; }
+.df-ut-row.is-sub td:first-child { padding-left: 32px; color: var(--default-600); }
+
+</style>
+</template>
 <d-doc>
 
-  <d-cover kind="Decidir" subject="DietFlow · Exames" date="10/11/2026" lead="Uma decisão aberta no cadastro de exames: **o que o Lipidograma é**. O mesmo HDL de 38 mg/dL, nas duas saídas.">O Lipidograma no pedido</d-cover>
+  <d-cover kind="Decidir" subject="DietFlow · Exames" date="10/11/2026" lead="Uma decisão aberta no cadastro de exames: **o que o Lipidograma é**. O mesmo HDL de 38 mg/dL, em dev e nas duas saídas, nas telas do produto.">O Lipidograma no pedido</d-cover>
 
-  <d-origin where="DietFlow, módulo Exames, em 10/11/2026: o pedido e o resultado estão em dev, e o cadastro de exames vai ser refeito." q="O Lipidograma é um exame com quatro itens ou um atalho que escolhe quatro exames?" ask="Ver o mesmo resultado nas duas saídas e responder no chat.">
+  <d-origin where="DietFlow, módulo Exames, em 10/11/2026: o pedido e o resultado estão em dev, e o cadastro de exames vai ser refeito." q="O Lipidograma é um exame com quatro itens ou um atalho que escolhe quatro exames?" ask="Ver o mesmo resultado em dev e nas duas saídas e responder no chat.">
     <li term="TUSS">a tabela de procedimentos dos planos de saúde</li>
     <li term="HDL · LDL">exames do catálogo, pelo nome de uso no consultório</li>
   </d-origin>
@@ -14,64 +184,61 @@
     <d-tabs>
       <d-tab label="1 · Lipidograma" id="duvida-1">
 
-        <d-part n="1" title="O Lipidograma é um exame com quatro itens ou um atalho para quatro exames?" answer="Você escolhe o Lipidograma no Em massa. Ele está em **Packs Sugeridos**, sem código próprio na TUSS." desk>
-          <w-fig state="hoje, em dev" cap="o que acontece: o Em massa oferece o conjunto">
-            <w-win title="Adicionar Exames em Massa" icon="list-plus">
-              <d-cols n="2">
-                <w-list>
-                  <w-item title="Lipidograma" meta="Packs sugeridos" icon="stack" on></w-item>
-                  <w-item title="Hemograma Completo" meta="Packs sugeridos" icon="stack"></w-item>
-                  <w-item title="Colesterol Total" meta="Exames individuais"></w-item>
-                  <w-item title="HDL-Colesterol" meta="Exames individuais"></w-item>
-                  <w-item title="LDL-Colesterol" meta="Exames individuais"></w-item>
-                </w-list>
-                <w-list>
-                  <w-item title="Lipidograma" meta="Colesterol Total · HDL-Colesterol · LDL-Colesterol · Triglicerídeos" tag="escolhido" tagtone="ink"></w-item>
-                </w-list>
-              </d-cols>
-            </w-win>
+        <d-part n="1" title="O Lipidograma é um exame com quatro itens ou um atalho para quatro exames?" answer="Em dev, ele entra como uma linha que abre em quatro itens, **sem faixa**. O mesmo HDL, avulso, dá Baixo." desk>
+          <w-fig state="dev, 10/11" cap="o composto não lê faixa; o avulso lê">
+            <w-ds ds="dietflow" title="Paciente › Exames › Resultado">
+      <div class="df-root"><div class="df-card"><div class="df-card-body" style="gap: 12px">
+        <p class="ts-titleSmall" style="margin: 0">Exames de rotina · Resultado</p>
+        <table class="df-utable"><thead><tr><th>Exame</th><th>Valor</th><th>Status</th></tr></thead><tbody>
+          <tr class="df-ut-row is-first"><td>Lipidograma</td><td class="tnum">—</td><td><span class="fg-400">—</span></td></tr>
+          <tr class="df-ut-row is-sub"><td>Colesterol Total</td><td class="tnum">190 mg/dL</td><td><span class="fg-400">—</span></td></tr>
+          <tr class="df-ut-row is-sub" data-mark><td>HDL-Colesterol</td><td class="tnum">38 mg/dL</td><td><span class="fg-400">—</span></td></tr>
+          <tr class="df-ut-row is-sub"><td>LDL-Colesterol</td><td class="tnum">128 mg/dL</td><td><span class="fg-400">—</span></td></tr>
+          <tr class="df-ut-row is-sub"><td>Triglicerídeos</td><td class="tnum">120 mg/dL</td><td><span class="fg-400">—</span></td></tr>
+          <tr class="df-ut-row" data-mark><td>HDL-Colesterol</td><td class="tnum">38 mg/dL</td><td><span class="df-chip df-chip-flat c-warning"><span class="df-chip-content">Baixo</span></span></td></tr>
+        </tbody></table>
+      </div></div></div>
+            </w-ds>
           </w-fig>
         </d-part>
 
-        <d-part n="2" title="Em dev" answer="Entra como uma linha que abre em quatro itens, **sem faixa**. O mesmo HDL, 38 mg/dL, avulso dá Baixo." desk>
-          <w-fig state="hoje, em dev" cap="o composto não tem faixa; o avulso tem">
-            <w-win title="Exames de rotina · Resultado" icon="list-bullets">
-              <table class="table">
-                <thead><tr><th>Exame</th><th>Valor</th><th>Unidade</th><th>Referência</th><th>Status</th></tr></thead>
-                <tbody>
-                  <tr><td>Lipidograma</td><td data-th="Valor" class="dim">—</td><td data-th="Unidade" class="dim">—</td><td data-th="Referência"></td><td data-th="Status"></td></tr>
-                  <tr><td class="sub">Colesterol Total</td><td data-th="Valor">= 190</td><td data-th="Unidade">mg/dL</td><td data-th="Referência" class="dim">—</td><td data-th="Status" class="dim">—</td></tr>
-                  <tr class="is-mark"><td class="sub">HDL-Colesterol</td><td data-th="Valor">= 38</td><td data-th="Unidade">mg/dL</td><td data-th="Referência" class="dim">—</td><td data-th="Status" class="dim">—</td></tr>
-                  <tr><td class="sub">LDL-Colesterol</td><td data-th="Valor">= 128</td><td data-th="Unidade">mg/dL</td><td data-th="Referência" class="dim">—</td><td data-th="Status" class="dim">—</td></tr>
-                  <tr><td class="sub">Triglicerídeos</td><td data-th="Valor">= 120</td><td data-th="Unidade">mg/dL</td><td data-th="Referência" class="dim">—</td><td data-th="Status" class="dim">—</td></tr>
-                  <tr class="is-mark"><td>HDL-Colesterol</td><td data-th="Valor">= 38</td><td data-th="Unidade">mg/dL</td><td data-th="Referência">50–59</td><td data-th="Status"><w-chip tone="warn">Baixo</w-chip></td></tr>
-                </tbody>
-              </table>
-            </w-win>
-          </w-fig>
-        </d-part>
-
-        <d-part n="3" title="Com a recomendação" answer="Entram os quatro exames avulsos, **cada um com a sua faixa**. O Hemograma Completo continua composto: tem código TUSS próprio." desk>
-          <w-fig state="proposto" cap="o atalho escolhe os quatro avulsos de uma vez">
-            <w-win title="Exames de rotina · Resultado" icon="list-bullets">
-              <table class="table">
-                <thead><tr><th>Exame</th><th>Valor</th><th>Unidade</th><th>Referência</th><th>Status</th></tr></thead>
-                <tbody>
-                  <tr><td>Colesterol Total</td><td data-th="Valor">= 190</td><td data-th="Unidade">mg/dL</td><td data-th="Referência">0–199</td><td data-th="Status"><w-chip tone="ok">Adequado</w-chip></td></tr>
-                  <tr class="is-mark"><td>HDL-Colesterol</td><td data-th="Valor">= 38</td><td data-th="Unidade">mg/dL</td><td data-th="Referência">50–59</td><td data-th="Status"><w-chip tone="warn">Baixo</w-chip></td></tr>
-                  <tr><td>LDL-Colesterol</td><td data-th="Valor">= 128</td><td data-th="Unidade">mg/dL</td><td data-th="Referência">0–99</td><td data-th="Status"><w-chip tone="warn">Limítrofe alto</w-chip></td></tr>
-                  <tr><td>Triglicerídeos</td><td data-th="Valor">= 120</td><td data-th="Unidade">mg/dL</td><td data-th="Referência">0–149</td><td data-th="Status"><w-chip tone="ok">Adequado</w-chip></td></tr>
-                </tbody>
-              </table>
-            </w-win>
-          </w-fig>
+        <d-part n="2" title="As saídas, no mesmo HDL de 38 mg/dL" answer="Recomendo **A**: sem código próprio na TUSS, o Lipidograma só escolhe os quatro de uma vez, e cada um lê a sua faixa." desk>
+          <d-cols n="2">
+            <w-fig state="proposto · A, recomendada" cap="A · Atalho: quatro exames, cada um com a sua faixa" mark>
+              <w-ds ds="dietflow" title="Resultado, no celular" w="390">
+      <div class="df-root"><div class="df-card"><div class="df-card-body" style="gap: 12px">
+        <p class="ts-titleSmall" style="margin: 0">Exames de rotina</p>
+        <table class="df-utable"><thead><tr><th>Exame</th><th>Valor</th><th>Status</th></tr></thead><tbody>
+          <tr class="df-ut-row is-first"><td>Colesterol Total</td><td class="tnum">190 mg/dL</td><td><span class="df-chip df-chip-flat c-success"><span class="df-chip-content">Adequado</span></span></td></tr>
+          <tr class="df-ut-row" data-mark><td>HDL-Colesterol</td><td class="tnum">38 mg/dL</td><td><span class="df-chip df-chip-flat c-warning"><span class="df-chip-content">Baixo</span></span></td></tr>
+          <tr class="df-ut-row"><td>LDL-Colesterol</td><td class="tnum">128 mg/dL</td><td><span class="df-chip df-chip-flat c-warning"><span class="df-chip-content">Limítrofe alto</span></span></td></tr>
+          <tr class="df-ut-row"><td>Triglicerídeos</td><td class="tnum">120 mg/dL</td><td><span class="df-chip df-chip-flat c-success"><span class="df-chip-content">Adequado</span></span></td></tr>
+        </tbody></table>
+      </div></div></div>
+              </w-ds>
+            </w-fig>
+            <w-fig state="proposto · B" cap="B · Composto: uma linha, os itens leem a faixa">
+              <w-ds ds="dietflow" title="Resultado, no celular" w="390">
+      <div class="df-root"><div class="df-card"><div class="df-card-body" style="gap: 12px">
+        <p class="ts-titleSmall" style="margin: 0">Exames de rotina</p>
+        <table class="df-utable"><thead><tr><th>Exame</th><th>Valor</th><th>Status</th></tr></thead><tbody>
+          <tr class="df-ut-row is-first"><td>Lipidograma</td><td class="tnum">—</td><td><span class="fg-400">—</span></td></tr>
+          <tr class="df-ut-row is-sub"><td>Colesterol Total</td><td class="tnum">190 mg/dL</td><td><span class="df-chip df-chip-flat c-success"><span class="df-chip-content">Adequado</span></span></td></tr>
+          <tr class="df-ut-row is-sub" data-mark><td>HDL-Colesterol</td><td class="tnum">38 mg/dL</td><td><span class="df-chip df-chip-flat c-warning"><span class="df-chip-content">Baixo</span></span></td></tr>
+          <tr class="df-ut-row is-sub"><td>LDL-Colesterol</td><td class="tnum">128 mg/dL</td><td><span class="df-chip df-chip-flat c-warning"><span class="df-chip-content">Limítrofe alto</span></span></td></tr>
+          <tr class="df-ut-row is-sub"><td>Triglicerídeos</td><td class="tnum">120 mg/dL</td><td><span class="df-chip df-chip-flat c-success"><span class="df-chip-content">Adequado</span></span></td></tr>
+        </tbody></table>
+      </div></div></div>
+              </w-ds>
+            </w-fig>
+          </d-cols>
         </d-part>
 
         <d-part title="Sua resposta" wide>
-          <d-answer>
-            <li code="1A" label="A · Atalho" rec>Sem código próprio, o conjunto só escolhe os exames avulsos de uma vez.</li>
+          <d-answer ref="Decisão 1" q="O Lipidograma é um exame com quatro itens ou um atalho que escolhe quatro exames?">
+            <li code="1A" label="A · Atalho" rec>Escolhe os quatro exames avulsos de uma vez; cada um com a sua faixa.</li>
             <li code="1B" label="B · Composto que lê as fichas">Uma linha, com os itens lendo a faixa das fichas avulsas.</li>
-            <li code="1C" label="C · Como em dev">Composto, copiando as faixas para dentro dele.</li>
+            <li code="1C" label="C · Como em dev">Composto, sem faixa nos itens.</li>
           </d-answer>
         </d-part>
 
