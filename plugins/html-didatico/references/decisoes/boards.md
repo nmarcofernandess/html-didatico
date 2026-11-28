@@ -31,15 +31,15 @@ HTML Didático; print real entra como imagem; wireframe só sem design system.
 2. Confira em HTML: `node <plugin>/references/decisoes/gerar.mjs <decisoes.mjs> --html <pasta>`,
    rode o check que ele imprime e olhe os screenshots.
 3. Gere no canvas: `node <plugin>/references/decisoes/gerar.mjs <decisoes.mjs> <canvas>/project`.
-   O motor valida, recusa canvas sem o design system HTML Didático, pré-renderiza
-   cada board com o kit (Playwright), atualiza o `canvas.json` e lista os arquivos
+   O motor valida, pré-renderiza cada board com o kit (Playwright), escreve a
+   cópia do kit em `project/ds/hd/`, atualiza o `canvas.json` e lista os arquivos
    a publicar.
 4. Publique e confira como em [canvas](canvas.md); versione o arquivo de decisões
    e o `project/` na pasta do trabalho, com push.
 
 | Sintoma | Faça |
 |---|---|
-| Board sem estilo | Atualize `project/ds/hd/` depois de publicar o design system |
+| Board sem estilo | Publique o `project/ds/hd/components/bundle.css` que o motor listou |
 | Componente cru | O nome não existe no kit; confira em [componentes](../kit/componentes.md) |
 | Board recusado por ser de outra página | `PREFIXO` e `MAPA.arquivo` próprios por assunto |
 | Board antigo no canvas | Mande o arquivo listado pelo motor como `null` no publish |

@@ -10,7 +10,7 @@
       "name": "html-didatico",
       "source": "./plugins/html-didatico",
       "description": "HTML didático quando você pede um HTML. Sete entradas, todas pelo nome: HTML Didático escolhe a forma; Cartão, Aula, Decidir, Montagem e Prova montam a forma pedida; Explicar responde em texto.",
-      "version": "4.8.0",
+      "version": "4.9.0",
       "author": {
         "name": "Marco Antonio",
         "url": "https://github.com/nmarcofernandess"

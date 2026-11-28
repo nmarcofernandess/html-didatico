@@ -10,11 +10,11 @@ Quem decide olha o caso e responde no chat; nada é aplicado antes da resposta.
 1. Siga [Decisão](../../references/decisao.md): levante as decisões, apure o estado
    atual na fonte e escreva cada uma com a pergunta, o que acontece, as opções no
    mesmo caso e a resposta com a recomendada, num `<d-answer>`. As telas, a atual e
-   a de cada opção, saem do design system real do produto (`w-ds`) e dos prints
-   reais (`w-shot`); wireframe só sem design system que se ache.
+   a de cada opção, saem do design system do produto (`w-ds`, montado com
+   `--ds`) e dos prints reais (`w-shot`); a opção sempre muda a tela de hoje.
 2. A [saída](../../references/decisao.md#a-saída) vem do host e da pergunta: no
    canvas de Design, os [boards](../../references/decisoes/boards.md); sem canvas,
-   `node scripts/montar.mjs --novo decidir <destino.html>`; pergunta de layout, a
+   `node scripts/montar.mjs --novo decidir <destino.html> --ds <pasta do DS>`; pergunta de layout, a
    [maquete](../../references/playbooks/maquete.md).
 3. Na resposta do chat, o que [Decisão](../../references/decisao.md#o-ciclo-e-a-resposta-do-chat) pede.
 

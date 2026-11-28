@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.9.0 — 28/11/2026
+
+O design system do produto entra por script, e a opção é sempre uma mudança dele. Origem: a investigação de 28/11 mostrou que o bundle do DS do DietFlow (React 18, `window.DietFlow`) roda num HTML solto, offline; só faltava converter o `tokens.json`. Marco fixou que o DS é base, não regra (quem pede ver pede mudança), que o DS mora no Claude ou no repositório, nunca no plugin, e que o plugin é autocontido.
+
+- **`montar.mjs --ds <pasta> [--ds-ref <ref>]`** (em `--corpo`, `--novo` e `--atualizar`): converte o `tokens.json` em variáveis CSS, embute as fontes, o `bundle.css`, o React 18 (vendorizado em `references/kit/react18/`, MIT) e o `bundle.js`. O ref vem do `tokens.json` (`meta.ref`) ou de `--ds-ref`; sem ele, recusa. `--novo` tira o DS de exemplo do ouro.
+- **`w-ds componente`:** o bundle desenha a tela com as props de um `<script type="application/json">`; `{"$": "Chip", …}` vira elemento. Opção: `de` aponta a tela de hoje, o JSON e um `<style>` trazem só o que muda, `muda` marca na tela o que mudou. A barra da tela diz de que commit é o DS.
+- **Check:** reprova tela do DS com erro: opção idêntica à tela de hoje, opção sem `muda` ou com `muda` que não acha nada, componente que o bundle não tem, DS sem commit, falta do DS.
+- **`d-part kicker`:** sobretítulo com número e estado ("01 · Aberta · muda o sistema"), do guia de revisão de registros que Marco aprovou. O ouro de decisão ganha o kicker, o caminho numerado do dado com o valor em cada etapa e o veredito na aba; as telas saem de um DS de exemplo embutido (`ouro/decidir.ds/`), no lugar da cópia do CSS do DietFlow.
+- **Autocontido:** o motor de boards escreve o `kit.css` em `project/ds/hd/` e registra `hd` no `canvas.json`; caem os links para o artifact do design system e o link do acervo.
+- **Corrigido:** o mapa gerado por `--html` reprovava no check porque o índice e "Já decidido" contavam como figura-tabela; agora são `table[data-indice]`, tabela por natureza.
+
 ## 4.8.0 — 28/11/2026
 
 As regras encolhem para um terço. Origem: o volume de regras (45 mil palavras em Markdown no pacote, 33 mil sem o texto de Strunk) fazia os agentes produzirem HTML pesado; a 4.6.0 tinha registrado esse limite.
